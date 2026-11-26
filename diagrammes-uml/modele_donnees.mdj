@@ -1,0 +1,4047 @@
+{
+ "_type": "Project",
+ "name": "Programme de fidélité — modèle de données",
+ "ownedElements": [
+  {
+   "_type": "ERDDataModel",
+   "_parent": {
+    "$ref": "NDE3="
+   },
+   "name": "Modèle de données",
+   "ownedElements": [
+    {
+     "_type": "ERDDiagram",
+     "_parent": {
+      "$ref": "NDE4="
+     },
+     "name": "Diagramme erd",
+     "defaultDiagram": true,
+     "ownedViews": [
+      {
+       "_type": "ERDEntityView",
+       "_parent": {
+        "$ref": "NDE5="
+       },
+       "model": {
+        "$ref": "NDIw="
+       },
+       "subViews": [
+        {
+         "_type": "LabelView",
+         "_parent": {
+          "$ref": "NDIx="
+         },
+         "font": "Arial;13;1",
+         "parentStyle": true,
+         "left": 520,
+         "top": 45,
+         "width": 45,
+         "height": 13,
+         "text": "USERS",
+         "_id": "NDIy="
+        },
+        {
+         "_type": "ERDColumnCompartmentView",
+         "_parent": {
+          "$ref": "NDIx="
+         },
+         "model": {
+          "$ref": "NDIw="
+         },
+         "subViews": [
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NDIz="
+           },
+           "model": {
+            "$ref": "NDI0="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 523,
+           "top": 63,
+           "width": 174,
+           "height": 13,
+           "_id": "NDI1="
+          },
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NDIz="
+           },
+           "model": {
+            "$ref": "NDI2="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 523,
+           "top": 78,
+           "width": 174,
+           "height": 13,
+           "_id": "NDI3="
+          },
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NDIz="
+           },
+           "model": {
+            "$ref": "NDI4="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 523,
+           "top": 93,
+           "width": 174,
+           "height": 13,
+           "_id": "NDI5="
+          },
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NDIz="
+           },
+           "model": {
+            "$ref": "NDMw="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 523,
+           "top": 108,
+           "width": 174,
+           "height": 13,
+           "_id": "NDMx="
+          },
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NDIz="
+           },
+           "model": {
+            "$ref": "NDMy="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 523,
+           "top": 123,
+           "width": 174,
+           "height": 13,
+           "_id": "NDMz="
+          },
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NDIz="
+           },
+           "model": {
+            "$ref": "NDM0="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 523,
+           "top": 138,
+           "width": 174,
+           "height": 13,
+           "_id": "NDM1="
+          }
+         ],
+         "font": "Arial;13;0",
+         "parentStyle": true,
+         "left": 520,
+         "top": 63,
+         "width": 180,
+         "height": 90,
+         "_id": "NDIz="
+        }
+       ],
+       "font": "Arial;13;0",
+       "parentStyle": false,
+       "left": 520,
+       "top": 40,
+       "width": 180,
+       "height": 125,
+       "_id": "NDIx=",
+       "nameLabel": {
+        "$ref": "NDIy="
+       },
+       "columnCompartment": {
+        "$ref": "NDIz="
+       }
+      },
+      {
+       "_type": "ERDEntityView",
+       "_parent": {
+        "$ref": "NDE5="
+       },
+       "model": {
+        "$ref": "NDM2="
+       },
+       "subViews": [
+        {
+         "_type": "LabelView",
+         "_parent": {
+          "$ref": "NDM3="
+         },
+         "font": "Arial;13;1",
+         "parentStyle": true,
+         "left": 240,
+         "top": 285,
+         "width": 59,
+         "height": 13,
+         "text": "NIVEAUX",
+         "_id": "NDM4="
+        },
+        {
+         "_type": "ERDColumnCompartmentView",
+         "_parent": {
+          "$ref": "NDM3="
+         },
+         "model": {
+          "$ref": "NDM2="
+         },
+         "subViews": [
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NDM5="
+           },
+           "model": {
+            "$ref": "NDQw="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 243,
+           "top": 303,
+           "width": 154,
+           "height": 13,
+           "_id": "NDQx="
+          },
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NDM5="
+           },
+           "model": {
+            "$ref": "NDQy="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 243,
+           "top": 318,
+           "width": 154,
+           "height": 13,
+           "_id": "NDQz="
+          },
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NDM5="
+           },
+           "model": {
+            "$ref": "NDQ0="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 243,
+           "top": 333,
+           "width": 154,
+           "height": 13,
+           "_id": "NDQ1="
+          },
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NDM5="
+           },
+           "model": {
+            "$ref": "NDQ2="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 243,
+           "top": 348,
+           "width": 154,
+           "height": 13,
+           "_id": "NDQ3="
+          }
+         ],
+         "font": "Arial;13;0",
+         "parentStyle": true,
+         "left": 240,
+         "top": 303,
+         "width": 160,
+         "height": 60,
+         "_id": "NDM5="
+        }
+       ],
+       "font": "Arial;13;0",
+       "parentStyle": false,
+       "left": 240,
+       "top": 280,
+       "width": 160,
+       "height": 95,
+       "_id": "NDM3=",
+       "nameLabel": {
+        "$ref": "NDM4="
+       },
+       "columnCompartment": {
+        "$ref": "NDM5="
+       }
+      },
+      {
+       "_type": "ERDEntityView",
+       "_parent": {
+        "$ref": "NDE5="
+       },
+       "model": {
+        "$ref": "NDQ4="
+       },
+       "subViews": [
+        {
+         "_type": "LabelView",
+         "_parent": {
+          "$ref": "NDQ5="
+         },
+         "font": "Arial;13;1",
+         "parentStyle": true,
+         "left": 520,
+         "top": 285,
+         "width": 101,
+         "height": 13,
+         "text": "NOTIFICATIONS",
+         "_id": "NDUw="
+        },
+        {
+         "_type": "ERDColumnCompartmentView",
+         "_parent": {
+          "$ref": "NDQ5="
+         },
+         "model": {
+          "$ref": "NDQ4="
+         },
+         "subViews": [
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NDUx="
+           },
+           "model": {
+            "$ref": "NDUy="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 523,
+           "top": 303,
+           "width": 174,
+           "height": 13,
+           "_id": "NDUz="
+          },
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NDUx="
+           },
+           "model": {
+            "$ref": "NDU0="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 523,
+           "top": 318,
+           "width": 174,
+           "height": 13,
+           "_id": "NDU1="
+          },
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NDUx="
+           },
+           "model": {
+            "$ref": "NDU2="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 523,
+           "top": 333,
+           "width": 174,
+           "height": 13,
+           "_id": "NDU3="
+          },
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NDUx="
+           },
+           "model": {
+            "$ref": "NDU4="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 523,
+           "top": 348,
+           "width": 174,
+           "height": 13,
+           "_id": "NDU5="
+          },
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NDUx="
+           },
+           "model": {
+            "$ref": "NDYw="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 523,
+           "top": 363,
+           "width": 174,
+           "height": 13,
+           "_id": "NDYx="
+          }
+         ],
+         "font": "Arial;13;0",
+         "parentStyle": true,
+         "left": 520,
+         "top": 303,
+         "width": 180,
+         "height": 75,
+         "_id": "NDUx="
+        }
+       ],
+       "font": "Arial;13;0",
+       "parentStyle": false,
+       "left": 520,
+       "top": 280,
+       "width": 180,
+       "height": 110,
+       "_id": "NDQ5=",
+       "nameLabel": {
+        "$ref": "NDUw="
+       },
+       "columnCompartment": {
+        "$ref": "NDUx="
+       }
+      },
+      {
+       "_type": "ERDEntityView",
+       "_parent": {
+        "$ref": "NDE5="
+       },
+       "model": {
+        "$ref": "NDYy="
+       },
+       "subViews": [
+        {
+         "_type": "LabelView",
+         "_parent": {
+          "$ref": "NDYz="
+         },
+         "font": "Arial;13;1",
+         "parentStyle": true,
+         "left": 790,
+         "top": 285,
+         "width": 59,
+         "height": 13,
+         "text": "CLIENTS",
+         "_id": "NDY0="
+        },
+        {
+         "_type": "ERDColumnCompartmentView",
+         "_parent": {
+          "$ref": "NDYz="
+         },
+         "model": {
+          "$ref": "NDYy="
+         },
+         "subViews": [
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NDY1="
+           },
+           "model": {
+            "$ref": "NDY2="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 793,
+           "top": 303,
+           "width": 174,
+           "height": 13,
+           "_id": "NDY3="
+          },
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NDY1="
+           },
+           "model": {
+            "$ref": "NDY4="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 793,
+           "top": 318,
+           "width": 174,
+           "height": 13,
+           "_id": "NDY5="
+          },
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NDY1="
+           },
+           "model": {
+            "$ref": "NDcw="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 793,
+           "top": 333,
+           "width": 174,
+           "height": 13,
+           "_id": "NDcx="
+          },
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NDY1="
+           },
+           "model": {
+            "$ref": "NDcy="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 793,
+           "top": 348,
+           "width": 174,
+           "height": 13,
+           "_id": "NDcz="
+          }
+         ],
+         "font": "Arial;13;0",
+         "parentStyle": true,
+         "left": 790,
+         "top": 303,
+         "width": 180,
+         "height": 60,
+         "_id": "NDY1="
+        }
+       ],
+       "font": "Arial;13;0",
+       "parentStyle": false,
+       "left": 790,
+       "top": 280,
+       "width": 180,
+       "height": 95,
+       "_id": "NDYz=",
+       "nameLabel": {
+        "$ref": "NDY0="
+       },
+       "columnCompartment": {
+        "$ref": "NDY1="
+       }
+      },
+      {
+       "_type": "ERDEntityView",
+       "_parent": {
+        "$ref": "NDE5="
+       },
+       "model": {
+        "$ref": "NDc0="
+       },
+       "subViews": [
+        {
+         "_type": "LabelView",
+         "_parent": {
+          "$ref": "NDc1="
+         },
+         "font": "Arial;13;1",
+         "parentStyle": true,
+         "left": 40,
+         "top": 475,
+         "width": 87,
+         "height": 13,
+         "text": "RECOMPENSES",
+         "_id": "NDc2="
+        },
+        {
+         "_type": "ERDColumnCompartmentView",
+         "_parent": {
+          "$ref": "NDc1="
+         },
+         "model": {
+          "$ref": "NDc0="
+         },
+         "subViews": [
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NDc3="
+           },
+           "model": {
+            "$ref": "NDc4="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 43,
+           "top": 493,
+           "width": 164,
+           "height": 13,
+           "_id": "NDc5="
+          },
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NDc3="
+           },
+           "model": {
+            "$ref": "NDgw="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 43,
+           "top": 508,
+           "width": 164,
+           "height": 13,
+           "_id": "NDgx="
+          },
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NDc3="
+           },
+           "model": {
+            "$ref": "NDgy="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 43,
+           "top": 523,
+           "width": 164,
+           "height": 13,
+           "_id": "NDgz="
+          },
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NDc3="
+           },
+           "model": {
+            "$ref": "NDg0="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 43,
+           "top": 538,
+           "width": 164,
+           "height": 13,
+           "_id": "NDg1="
+          },
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NDc3="
+           },
+           "model": {
+            "$ref": "NDg2="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 43,
+           "top": 553,
+           "width": 164,
+           "height": 13,
+           "_id": "NDg3="
+          },
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NDc3="
+           },
+           "model": {
+            "$ref": "NDg4="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 43,
+           "top": 568,
+           "width": 164,
+           "height": 13,
+           "_id": "NDg5="
+          }
+         ],
+         "font": "Arial;13;0",
+         "parentStyle": true,
+         "left": 40,
+         "top": 493,
+         "width": 170,
+         "height": 90,
+         "_id": "NDc3="
+        }
+       ],
+       "font": "Arial;13;0",
+       "parentStyle": false,
+       "left": 40,
+       "top": 470,
+       "width": 170,
+       "height": 125,
+       "_id": "NDc1=",
+       "nameLabel": {
+        "$ref": "NDc2="
+       },
+       "columnCompartment": {
+        "$ref": "NDc3="
+       }
+      },
+      {
+       "_type": "ERDEntityView",
+       "_parent": {
+        "$ref": "NDE5="
+       },
+       "model": {
+        "$ref": "NDkw="
+       },
+       "subViews": [
+        {
+         "_type": "LabelView",
+         "_parent": {
+          "$ref": "NDkx="
+         },
+         "font": "Arial;13;1",
+         "parentStyle": true,
+         "left": 520,
+         "top": 475,
+         "width": 52,
+         "height": 13,
+         "text": "CARTES",
+         "_id": "NDky="
+        },
+        {
+         "_type": "ERDColumnCompartmentView",
+         "_parent": {
+          "$ref": "NDkx="
+         },
+         "model": {
+          "$ref": "NDkw="
+         },
+         "subViews": [
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NDkz="
+           },
+           "model": {
+            "$ref": "NDk0="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 523,
+           "top": 493,
+           "width": 174,
+           "height": 13,
+           "_id": "NDk1="
+          },
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NDkz="
+           },
+           "model": {
+            "$ref": "NDk2="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 523,
+           "top": 508,
+           "width": 174,
+           "height": 13,
+           "_id": "NDk3="
+          },
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NDkz="
+           },
+           "model": {
+            "$ref": "NDk4="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 523,
+           "top": 523,
+           "width": 174,
+           "height": 13,
+           "_id": "NDk5="
+          },
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NDkz="
+           },
+           "model": {
+            "$ref": "NTAw="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 523,
+           "top": 538,
+           "width": 174,
+           "height": 13,
+           "_id": "NTAx="
+          },
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NDkz="
+           },
+           "model": {
+            "$ref": "NTAy="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 523,
+           "top": 553,
+           "width": 174,
+           "height": 13,
+           "_id": "NTAz="
+          },
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NDkz="
+           },
+           "model": {
+            "$ref": "NTA0="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 523,
+           "top": 568,
+           "width": 174,
+           "height": 13,
+           "_id": "NTA1="
+          }
+         ],
+         "font": "Arial;13;0",
+         "parentStyle": true,
+         "left": 520,
+         "top": 493,
+         "width": 180,
+         "height": 90,
+         "_id": "NDkz="
+        }
+       ],
+       "font": "Arial;13;0",
+       "parentStyle": false,
+       "left": 520,
+       "top": 470,
+       "width": 180,
+       "height": 125,
+       "_id": "NDkx=",
+       "nameLabel": {
+        "$ref": "NDky="
+       },
+       "columnCompartment": {
+        "$ref": "NDkz="
+       }
+      },
+      {
+       "_type": "ERDEntityView",
+       "_parent": {
+        "$ref": "NDE5="
+       },
+       "model": {
+        "$ref": "NTA2="
+       },
+       "subViews": [
+        {
+         "_type": "LabelView",
+         "_parent": {
+          "$ref": "NTA3="
+         },
+         "font": "Arial;13;1",
+         "parentStyle": true,
+         "left": 790,
+         "top": 475,
+         "width": 59,
+         "height": 13,
+         "text": "COUPONS",
+         "_id": "NTA4="
+        },
+        {
+         "_type": "ERDColumnCompartmentView",
+         "_parent": {
+          "$ref": "NTA3="
+         },
+         "model": {
+          "$ref": "NTA2="
+         },
+         "subViews": [
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NTA5="
+           },
+           "model": {
+            "$ref": "NTEw="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 793,
+           "top": 493,
+           "width": 174,
+           "height": 13,
+           "_id": "NTEx="
+          },
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NTA5="
+           },
+           "model": {
+            "$ref": "NTEy="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 793,
+           "top": 508,
+           "width": 174,
+           "height": 13,
+           "_id": "NTEz="
+          },
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NTA5="
+           },
+           "model": {
+            "$ref": "NTE0="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 793,
+           "top": 523,
+           "width": 174,
+           "height": 13,
+           "_id": "NTE1="
+          },
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NTA5="
+           },
+           "model": {
+            "$ref": "NTE2="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 793,
+           "top": 538,
+           "width": 174,
+           "height": 13,
+           "_id": "NTE3="
+          },
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NTA5="
+           },
+           "model": {
+            "$ref": "NTE4="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 793,
+           "top": 553,
+           "width": 174,
+           "height": 13,
+           "_id": "NTE5="
+          },
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NTA5="
+           },
+           "model": {
+            "$ref": "NTIw="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 793,
+           "top": 568,
+           "width": 174,
+           "height": 13,
+           "_id": "NTIx="
+          }
+         ],
+         "font": "Arial;13;0",
+         "parentStyle": true,
+         "left": 790,
+         "top": 493,
+         "width": 180,
+         "height": 90,
+         "_id": "NTA5="
+        }
+       ],
+       "font": "Arial;13;0",
+       "parentStyle": false,
+       "left": 790,
+       "top": 470,
+       "width": 180,
+       "height": 125,
+       "_id": "NTA3=",
+       "nameLabel": {
+        "$ref": "NTA4="
+       },
+       "columnCompartment": {
+        "$ref": "NTA5="
+       }
+      },
+      {
+       "_type": "ERDEntityView",
+       "_parent": {
+        "$ref": "NDE5="
+       },
+       "model": {
+        "$ref": "NTIy="
+       },
+       "subViews": [
+        {
+         "_type": "LabelView",
+         "_parent": {
+          "$ref": "NTIz="
+         },
+         "font": "Arial;13;1",
+         "parentStyle": true,
+         "left": 40,
+         "top": 705,
+         "width": 66,
+         "height": 13,
+         "text": "ECHANGES",
+         "_id": "NTI0="
+        },
+        {
+         "_type": "ERDColumnCompartmentView",
+         "_parent": {
+          "$ref": "NTIz="
+         },
+         "model": {
+          "$ref": "NTIy="
+         },
+         "subViews": [
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NTI1="
+           },
+           "model": {
+            "$ref": "NTI2="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 43,
+           "top": 723,
+           "width": 164,
+           "height": 13,
+           "_id": "NTI3="
+          },
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NTI1="
+           },
+           "model": {
+            "$ref": "NTI4="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 43,
+           "top": 738,
+           "width": 164,
+           "height": 13,
+           "_id": "NTI5="
+          },
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NTI1="
+           },
+           "model": {
+            "$ref": "NTMw="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 43,
+           "top": 753,
+           "width": 164,
+           "height": 13,
+           "_id": "NTMx="
+          },
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NTI1="
+           },
+           "model": {
+            "$ref": "NTMy="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 43,
+           "top": 768,
+           "width": 164,
+           "height": 13,
+           "_id": "NTMz="
+          },
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NTI1="
+           },
+           "model": {
+            "$ref": "NTM0="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 43,
+           "top": 783,
+           "width": 164,
+           "height": 13,
+           "_id": "NTM1="
+          },
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NTI1="
+           },
+           "model": {
+            "$ref": "NTM2="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 43,
+           "top": 798,
+           "width": 164,
+           "height": 13,
+           "_id": "NTM3="
+          }
+         ],
+         "font": "Arial;13;0",
+         "parentStyle": true,
+         "left": 40,
+         "top": 723,
+         "width": 170,
+         "height": 90,
+         "_id": "NTI1="
+        }
+       ],
+       "font": "Arial;13;0",
+       "parentStyle": false,
+       "left": 40,
+       "top": 700,
+       "width": 170,
+       "height": 125,
+       "_id": "NTIz=",
+       "nameLabel": {
+        "$ref": "NTI0="
+       },
+       "columnCompartment": {
+        "$ref": "NTI1="
+       }
+      },
+      {
+       "_type": "ERDEntityView",
+       "_parent": {
+        "$ref": "NDE5="
+       },
+       "model": {
+        "$ref": "NTM4="
+       },
+       "subViews": [
+        {
+         "_type": "LabelView",
+         "_parent": {
+          "$ref": "NTM5="
+         },
+         "font": "Arial;13;1",
+         "parentStyle": true,
+         "left": 280,
+         "top": 705,
+         "width": 52,
+         "height": 13,
+         "text": "ACHATS",
+         "_id": "NTQw="
+        },
+        {
+         "_type": "ERDColumnCompartmentView",
+         "_parent": {
+          "$ref": "NTM5="
+         },
+         "model": {
+          "$ref": "NTM4="
+         },
+         "subViews": [
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NTQx="
+           },
+           "model": {
+            "$ref": "NTQy="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 283,
+           "top": 723,
+           "width": 164,
+           "height": 13,
+           "_id": "NTQz="
+          },
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NTQx="
+           },
+           "model": {
+            "$ref": "NTQ0="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 283,
+           "top": 738,
+           "width": 164,
+           "height": 13,
+           "_id": "NTQ1="
+          },
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NTQx="
+           },
+           "model": {
+            "$ref": "NTQ2="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 283,
+           "top": 753,
+           "width": 164,
+           "height": 13,
+           "_id": "NTQ3="
+          },
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NTQx="
+           },
+           "model": {
+            "$ref": "NTQ4="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 283,
+           "top": 768,
+           "width": 164,
+           "height": 13,
+           "_id": "NTQ5="
+          },
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NTQx="
+           },
+           "model": {
+            "$ref": "NTUw="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 283,
+           "top": 783,
+           "width": 164,
+           "height": 13,
+           "_id": "NTUx="
+          },
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NTQx="
+           },
+           "model": {
+            "$ref": "NTUy="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 283,
+           "top": 798,
+           "width": 164,
+           "height": 13,
+           "_id": "NTUz="
+          }
+         ],
+         "font": "Arial;13;0",
+         "parentStyle": true,
+         "left": 280,
+         "top": 723,
+         "width": 170,
+         "height": 90,
+         "_id": "NTQx="
+        }
+       ],
+       "font": "Arial;13;0",
+       "parentStyle": false,
+       "left": 280,
+       "top": 700,
+       "width": 170,
+       "height": 125,
+       "_id": "NTM5=",
+       "nameLabel": {
+        "$ref": "NTQw="
+       },
+       "columnCompartment": {
+        "$ref": "NTQx="
+       }
+      },
+      {
+       "_type": "ERDEntityView",
+       "_parent": {
+        "$ref": "NDE5="
+       },
+       "model": {
+        "$ref": "NTU0="
+       },
+       "subViews": [
+        {
+         "_type": "LabelView",
+         "_parent": {
+          "$ref": "NTU1="
+         },
+         "font": "Arial;13;1",
+         "parentStyle": true,
+         "left": 550,
+         "top": 705,
+         "width": 143,
+         "height": 13,
+         "text": "COUPON_UTILISATIONS",
+         "_id": "NTU2="
+        },
+        {
+         "_type": "ERDColumnCompartmentView",
+         "_parent": {
+          "$ref": "NTU1="
+         },
+         "model": {
+          "$ref": "NTU0="
+         },
+         "subViews": [
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NTU3="
+           },
+           "model": {
+            "$ref": "NTU4="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 553,
+           "top": 723,
+           "width": 194,
+           "height": 13,
+           "_id": "NTU5="
+          },
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NTU3="
+           },
+           "model": {
+            "$ref": "NTYw="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 553,
+           "top": 738,
+           "width": 194,
+           "height": 13,
+           "_id": "NTYx="
+          },
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NTU3="
+           },
+           "model": {
+            "$ref": "NTYy="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 553,
+           "top": 753,
+           "width": 194,
+           "height": 13,
+           "_id": "NTYz="
+          },
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NTU3="
+           },
+           "model": {
+            "$ref": "NTY0="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 553,
+           "top": 768,
+           "width": 194,
+           "height": 13,
+           "_id": "NTY1="
+          }
+         ],
+         "font": "Arial;13;0",
+         "parentStyle": true,
+         "left": 550,
+         "top": 723,
+         "width": 200,
+         "height": 60,
+         "_id": "NTU3="
+        }
+       ],
+       "font": "Arial;13;0",
+       "parentStyle": false,
+       "left": 550,
+       "top": 700,
+       "width": 200,
+       "height": 95,
+       "_id": "NTU1=",
+       "nameLabel": {
+        "$ref": "NTU2="
+       },
+       "columnCompartment": {
+        "$ref": "NTU3="
+       }
+      },
+      {
+       "_type": "ERDEntityView",
+       "_parent": {
+        "$ref": "NDE5="
+       },
+       "model": {
+        "$ref": "NTY2="
+       },
+       "subViews": [
+        {
+         "_type": "LabelView",
+         "_parent": {
+          "$ref": "NTY3="
+         },
+         "font": "Arial;13;1",
+         "parentStyle": true,
+         "left": 300,
+         "top": 925,
+         "width": 129,
+         "height": 13,
+         "text": "MOUVEMENTS_POINTS",
+         "_id": "NTY4="
+        },
+        {
+         "_type": "ERDColumnCompartmentView",
+         "_parent": {
+          "$ref": "NTY3="
+         },
+         "model": {
+          "$ref": "NTY2="
+         },
+         "subViews": [
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NTY5="
+           },
+           "model": {
+            "$ref": "NTcw="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 303,
+           "top": 943,
+           "width": 194,
+           "height": 13,
+           "_id": "NTcx="
+          },
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NTY5="
+           },
+           "model": {
+            "$ref": "NTcy="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 303,
+           "top": 958,
+           "width": 194,
+           "height": 13,
+           "_id": "NTcz="
+          },
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NTY5="
+           },
+           "model": {
+            "$ref": "NTc0="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 303,
+           "top": 973,
+           "width": 194,
+           "height": 13,
+           "_id": "NTc1="
+          },
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NTY5="
+           },
+           "model": {
+            "$ref": "NTc2="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 303,
+           "top": 988,
+           "width": 194,
+           "height": 13,
+           "_id": "NTc3="
+          },
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NTY5="
+           },
+           "model": {
+            "$ref": "NTc4="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 303,
+           "top": 1003,
+           "width": 194,
+           "height": 13,
+           "_id": "NTc5="
+          },
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NTY5="
+           },
+           "model": {
+            "$ref": "NTgw="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 303,
+           "top": 1018,
+           "width": 194,
+           "height": 13,
+           "_id": "NTgx="
+          },
+          {
+           "_type": "ERDColumnView",
+           "_parent": {
+            "$ref": "NTY5="
+           },
+           "model": {
+            "$ref": "NTgy="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 303,
+           "top": 1033,
+           "width": 194,
+           "height": 13,
+           "_id": "NTgz="
+          }
+         ],
+         "font": "Arial;13;0",
+         "parentStyle": true,
+         "left": 300,
+         "top": 943,
+         "width": 200,
+         "height": 105,
+         "_id": "NTY5="
+        }
+       ],
+       "font": "Arial;13;0",
+       "parentStyle": false,
+       "left": 300,
+       "top": 920,
+       "width": 200,
+       "height": 140,
+       "_id": "NTY3=",
+       "nameLabel": {
+        "$ref": "NTY4="
+       },
+       "columnCompartment": {
+        "$ref": "NTY5="
+       }
+      },
+      {
+       "_type": "ERDRelationshipView",
+       "_parent": {
+        "$ref": "NDE5="
+       },
+       "model": {
+        "$ref": "NTg0="
+       },
+       "subViews": [
+        {
+         "_type": "EdgeLabelView",
+         "_parent": {
+          "$ref": "NTg3="
+         },
+         "model": {
+          "$ref": "NTg0="
+         },
+         "font": "Arial;13;0",
+         "parentStyle": false,
+         "left": 744.0,
+         "top": 206.5,
+         "height": 13,
+         "alpha": 1.5707963267948966,
+         "distance": 15,
+         "hostEdge": {
+          "$ref": "NTg3="
+         },
+         "edgePosition": 1,
+         "_id": "NTg4=",
+         "text": "est",
+         "width": 27.5
+        },
+        {
+         "_type": "EdgeLabelView",
+         "_parent": {
+          "$ref": "NTg3="
+         },
+         "model": {
+          "$ref": "NTg0="
+         },
+         "font": "Arial;13;0",
+         "parentStyle": false,
+         "left": 744.0,
+         "top": 206.5,
+         "height": 13,
+         "alpha": 0.5235987755982988,
+         "distance": 30,
+         "hostEdge": {
+          "$ref": "NTg3="
+         },
+         "edgePosition": 2,
+         "_id": "NTg5=",
+         "visible": false
+        },
+        {
+         "_type": "EdgeLabelView",
+         "_parent": {
+          "$ref": "NTg3="
+         },
+         "model": {
+          "$ref": "NTg0="
+         },
+         "font": "Arial;13;0",
+         "parentStyle": false,
+         "left": 744.0,
+         "top": 206.5,
+         "height": 13,
+         "alpha": -0.5235987755982988,
+         "distance": 30,
+         "hostEdge": {
+          "$ref": "NTg3="
+         },
+         "edgePosition": 0,
+         "_id": "NTkw=",
+         "visible": false
+        }
+       ],
+       "font": "Arial;13;0",
+       "parentStyle": false,
+       "head": {
+        "$ref": "NDYz="
+       },
+       "tail": {
+        "$ref": "NDIx="
+       },
+       "lineStyle": 2,
+       "points": "685:165;823:280",
+       "_id": "NTg3=",
+       "nameLabel": {
+        "$ref": "NTg4="
+       },
+       "tailNameLabel": {
+        "$ref": "NTg5="
+       },
+       "headNameLabel": {
+        "$ref": "NTkw="
+       }
+      },
+      {
+       "_type": "ERDRelationshipView",
+       "_parent": {
+        "$ref": "NDE5="
+       },
+       "model": {
+        "$ref": "NTkx="
+       },
+       "subViews": [
+        {
+         "_type": "EdgeLabelView",
+         "_parent": {
+          "$ref": "NTk0="
+         },
+         "model": {
+          "$ref": "NTkx="
+         },
+         "font": "Arial;13;0",
+         "parentStyle": false,
+         "left": 600.0,
+         "top": 206.5,
+         "height": 13,
+         "alpha": 1.5707963267948966,
+         "distance": 15,
+         "hostEdge": {
+          "$ref": "NTk0="
+         },
+         "edgePosition": 1,
+         "_id": "NTk1=",
+         "text": "reçoit",
+         "width": 47.0
+        },
+        {
+         "_type": "EdgeLabelView",
+         "_parent": {
+          "$ref": "NTk0="
+         },
+         "model": {
+          "$ref": "NTkx="
+         },
+         "font": "Arial;13;0",
+         "parentStyle": false,
+         "left": 600.0,
+         "top": 206.5,
+         "height": 13,
+         "alpha": 0.5235987755982988,
+         "distance": 30,
+         "hostEdge": {
+          "$ref": "NTk0="
+         },
+         "edgePosition": 2,
+         "_id": "NTk2=",
+         "visible": false
+        },
+        {
+         "_type": "EdgeLabelView",
+         "_parent": {
+          "$ref": "NTk0="
+         },
+         "model": {
+          "$ref": "NTkx="
+         },
+         "font": "Arial;13;0",
+         "parentStyle": false,
+         "left": 600.0,
+         "top": 206.5,
+         "height": 13,
+         "alpha": -0.5235987755982988,
+         "distance": 30,
+         "hostEdge": {
+          "$ref": "NTk0="
+         },
+         "edgePosition": 0,
+         "_id": "NTk3=",
+         "visible": false
+        }
+       ],
+       "font": "Arial;13;0",
+       "parentStyle": false,
+       "head": {
+        "$ref": "NDQ5="
+       },
+       "tail": {
+        "$ref": "NDIx="
+       },
+       "lineStyle": 2,
+       "points": "610:165;610:280",
+       "_id": "NTk0=",
+       "nameLabel": {
+        "$ref": "NTk1="
+       },
+       "tailNameLabel": {
+        "$ref": "NTk2="
+       },
+       "headNameLabel": {
+        "$ref": "NTk3="
+       }
+      },
+      {
+       "_type": "ERDRelationshipView",
+       "_parent": {
+        "$ref": "NDE5="
+       },
+       "model": {
+        "$ref": "NTk4="
+       },
+       "subViews": [
+        {
+         "_type": "EdgeLabelView",
+         "_parent": {
+          "$ref": "NjAx="
+         },
+         "model": {
+          "$ref": "NTk4="
+         },
+         "font": "Arial;13;0",
+         "parentStyle": false,
+         "left": 477.5,
+         "top": 416.5,
+         "height": 13,
+         "alpha": 1.5707963267948966,
+         "distance": 15,
+         "hostEdge": {
+          "$ref": "NjAx="
+         },
+         "edgePosition": 1,
+         "_id": "NjAy=",
+         "text": "enregistre",
+         "width": 73.0
+        },
+        {
+         "_type": "EdgeLabelView",
+         "_parent": {
+          "$ref": "NjAx="
+         },
+         "model": {
+          "$ref": "NTk4="
+         },
+         "font": "Arial;13;0",
+         "parentStyle": false,
+         "left": 477.5,
+         "top": 416.5,
+         "height": 13,
+         "alpha": 0.5235987755982988,
+         "distance": 30,
+         "hostEdge": {
+          "$ref": "NjAx="
+         },
+         "edgePosition": 2,
+         "_id": "NjAz=",
+         "visible": false
+        },
+        {
+         "_type": "EdgeLabelView",
+         "_parent": {
+          "$ref": "NjAx="
+         },
+         "model": {
+          "$ref": "NTk4="
+         },
+         "font": "Arial;13;0",
+         "parentStyle": false,
+         "left": 477.5,
+         "top": 416.5,
+         "height": 13,
+         "alpha": -0.5235987755982988,
+         "distance": 30,
+         "hostEdge": {
+          "$ref": "NjAx="
+         },
+         "edgePosition": 0,
+         "_id": "NjA0=",
+         "visible": false
+        }
+       ],
+       "font": "Arial;13;0",
+       "parentStyle": false,
+       "head": {
+        "$ref": "NTM5="
+       },
+       "tail": {
+        "$ref": "NDIx="
+       },
+       "lineStyle": 2,
+       "points": "586:165;388:700",
+       "_id": "NjAx=",
+       "nameLabel": {
+        "$ref": "NjAy="
+       },
+       "tailNameLabel": {
+        "$ref": "NjAz="
+       },
+       "headNameLabel": {
+        "$ref": "NjA0="
+       }
+      },
+      {
+       "_type": "ERDRelationshipView",
+       "_parent": {
+        "$ref": "NDE5="
+       },
+       "model": {
+        "$ref": "NjA1="
+       },
+       "subViews": [
+        {
+         "_type": "EdgeLabelView",
+         "_parent": {
+          "$ref": "NjA4="
+         },
+         "model": {
+          "$ref": "NjA1="
+         },
+         "font": "Arial;13;0",
+         "parentStyle": false,
+         "left": 744.8780487804878,
+         "top": 406.5,
+         "height": 13,
+         "alpha": 1.5707963267948966,
+         "distance": 15,
+         "hostEdge": {
+          "$ref": "NjA4="
+         },
+         "edgePosition": 1,
+         "_id": "NjA5=",
+         "text": "possède",
+         "width": 53.5
+        },
+        {
+         "_type": "EdgeLabelView",
+         "_parent": {
+          "$ref": "NjA4="
+         },
+         "model": {
+          "$ref": "NjA1="
+         },
+         "font": "Arial;13;0",
+         "parentStyle": false,
+         "left": 744.8780487804878,
+         "top": 406.5,
+         "height": 13,
+         "alpha": 0.5235987755982988,
+         "distance": 30,
+         "hostEdge": {
+          "$ref": "NjA4="
+         },
+         "edgePosition": 2,
+         "_id": "NjEw=",
+         "visible": false
+        },
+        {
+         "_type": "EdgeLabelView",
+         "_parent": {
+          "$ref": "NjA4="
+         },
+         "model": {
+          "$ref": "NjA1="
+         },
+         "font": "Arial;13;0",
+         "parentStyle": false,
+         "left": 744.8780487804878,
+         "top": 406.5,
+         "height": 13,
+         "alpha": -0.5235987755982988,
+         "distance": 30,
+         "hostEdge": {
+          "$ref": "NjA4="
+         },
+         "edgePosition": 0,
+         "_id": "NjEx=",
+         "visible": false
+        }
+       ],
+       "font": "Arial;13;0",
+       "parentStyle": false,
+       "head": {
+        "$ref": "NDkx="
+       },
+       "tail": {
+        "$ref": "NDYz="
+       },
+       "lineStyle": 2,
+       "points": "817:375;692:470",
+       "_id": "NjA4=",
+       "nameLabel": {
+        "$ref": "NjA5="
+       },
+       "tailNameLabel": {
+        "$ref": "NjEw="
+       },
+       "headNameLabel": {
+        "$ref": "NjEx="
+       }
+      },
+      {
+       "_type": "ERDRelationshipView",
+       "_parent": {
+        "$ref": "NDE5="
+       },
+       "model": {
+        "$ref": "NjEy="
+       },
+       "subViews": [
+        {
+         "_type": "EdgeLabelView",
+         "_parent": {
+          "$ref": "NjE1="
+         },
+         "model": {
+          "$ref": "NjEy="
+         },
+         "font": "Arial;13;0",
+         "parentStyle": false,
+         "left": 444.390243902439,
+         "top": 406.5,
+         "height": 13,
+         "alpha": 1.5707963267948966,
+         "distance": 15,
+         "hostEdge": {
+          "$ref": "NjE1="
+         },
+         "edgePosition": 1,
+         "_id": "NjE2=",
+         "text": "classe",
+         "width": 47.0
+        },
+        {
+         "_type": "EdgeLabelView",
+         "_parent": {
+          "$ref": "NjE1="
+         },
+         "model": {
+          "$ref": "NjEy="
+         },
+         "font": "Arial;13;0",
+         "parentStyle": false,
+         "left": 444.390243902439,
+         "top": 406.5,
+         "height": 13,
+         "alpha": 0.5235987755982988,
+         "distance": 30,
+         "hostEdge": {
+          "$ref": "NjE1="
+         },
+         "edgePosition": 2,
+         "_id": "NjE3=",
+         "visible": false
+        },
+        {
+         "_type": "EdgeLabelView",
+         "_parent": {
+          "$ref": "NjE1="
+         },
+         "model": {
+          "$ref": "NjEy="
+         },
+         "font": "Arial;13;0",
+         "parentStyle": false,
+         "left": 444.390243902439,
+         "top": 406.5,
+         "height": 13,
+         "alpha": -0.5235987755982988,
+         "distance": 30,
+         "hostEdge": {
+          "$ref": "NjE1="
+         },
+         "edgePosition": 0,
+         "_id": "NjE4=",
+         "visible": false
+        }
+       ],
+       "font": "Arial;13;0",
+       "parentStyle": false,
+       "head": {
+        "$ref": "NDkx="
+       },
+       "tail": {
+        "$ref": "NDM3="
+       },
+       "lineStyle": 2,
+       "points": "387:375;521:470",
+       "_id": "NjE1=",
+       "nameLabel": {
+        "$ref": "NjE2="
+       },
+       "tailNameLabel": {
+        "$ref": "NjE3="
+       },
+       "headNameLabel": {
+        "$ref": "NjE4="
+       }
+      },
+      {
+       "_type": "ERDRelationshipView",
+       "_parent": {
+        "$ref": "NDE5="
+       },
+       "model": {
+        "$ref": "NjE5="
+       },
+       "subViews": [
+        {
+         "_type": "EdgeLabelView",
+         "_parent": {
+          "$ref": "NjIy="
+         },
+         "model": {
+          "$ref": "NjE5="
+         },
+         "font": "Arial;13;0",
+         "parentStyle": false,
+         "left": 477.5,
+         "top": 631.5,
+         "height": 13,
+         "alpha": 1.5707963267948966,
+         "distance": 15,
+         "hostEdge": {
+          "$ref": "NjIy="
+         },
+         "edgePosition": 1,
+         "_id": "NjIz=",
+         "text": "effectue",
+         "width": 60.0
+        },
+        {
+         "_type": "EdgeLabelView",
+         "_parent": {
+          "$ref": "NjIy="
+         },
+         "model": {
+          "$ref": "NjE5="
+         },
+         "font": "Arial;13;0",
+         "parentStyle": false,
+         "left": 477.5,
+         "top": 631.5,
+         "height": 13,
+         "alpha": 0.5235987755982988,
+         "distance": 30,
+         "hostEdge": {
+          "$ref": "NjIy="
+         },
+         "edgePosition": 2,
+         "_id": "NjI0=",
+         "visible": false
+        },
+        {
+         "_type": "EdgeLabelView",
+         "_parent": {
+          "$ref": "NjIy="
+         },
+         "model": {
+          "$ref": "NjE5="
+         },
+         "font": "Arial;13;0",
+         "parentStyle": false,
+         "left": 477.5,
+         "top": 631.5,
+         "height": 13,
+         "alpha": -0.5235987755982988,
+         "distance": 30,
+         "hostEdge": {
+          "$ref": "NjIy="
+         },
+         "edgePosition": 0,
+         "_id": "NjI1=",
+         "visible": false
+        }
+       ],
+       "font": "Arial;13;0",
+       "parentStyle": false,
+       "head": {
+        "$ref": "NTM5="
+       },
+       "tail": {
+        "$ref": "NDkx="
+       },
+       "lineStyle": 2,
+       "points": "543:595;431:700",
+       "_id": "NjIy=",
+       "nameLabel": {
+        "$ref": "NjIz="
+       },
+       "tailNameLabel": {
+        "$ref": "NjI0="
+       },
+       "headNameLabel": {
+        "$ref": "NjI1="
+       }
+      },
+      {
+       "_type": "ERDRelationshipView",
+       "_parent": {
+        "$ref": "NDE5="
+       },
+       "model": {
+        "$ref": "NjI2="
+       },
+       "subViews": [
+        {
+         "_type": "EdgeLabelView",
+         "_parent": {
+          "$ref": "NjI5="
+         },
+         "model": {
+          "$ref": "NjI2="
+         },
+         "font": "Arial;13;0",
+         "parentStyle": false,
+         "left": 355.0,
+         "top": 632.6855670103093,
+         "height": 13,
+         "alpha": 1.5707963267948966,
+         "distance": 15,
+         "hostEdge": {
+          "$ref": "NjI5="
+         },
+         "edgePosition": 1,
+         "_id": "NjMw=",
+         "text": "fait",
+         "width": 34.0
+        },
+        {
+         "_type": "EdgeLabelView",
+         "_parent": {
+          "$ref": "NjI5="
+         },
+         "model": {
+          "$ref": "NjI2="
+         },
+         "font": "Arial;13;0",
+         "parentStyle": false,
+         "left": 355.0,
+         "top": 632.6855670103093,
+         "height": 13,
+         "alpha": 0.5235987755982988,
+         "distance": 30,
+         "hostEdge": {
+          "$ref": "NjI5="
+         },
+         "edgePosition": 2,
+         "_id": "NjMx=",
+         "visible": false
+        },
+        {
+         "_type": "EdgeLabelView",
+         "_parent": {
+          "$ref": "NjI5="
+         },
+         "model": {
+          "$ref": "NjI2="
+         },
+         "font": "Arial;13;0",
+         "parentStyle": false,
+         "left": 355.0,
+         "top": 632.6855670103093,
+         "height": 13,
+         "alpha": -0.5235987755982988,
+         "distance": 30,
+         "hostEdge": {
+          "$ref": "NjI5="
+         },
+         "edgePosition": 0,
+         "_id": "NjMy=",
+         "visible": false
+        }
+       ],
+       "font": "Arial;13;0",
+       "parentStyle": false,
+       "head": {
+        "$ref": "NTIz="
+       },
+       "tail": {
+        "$ref": "NDkx="
+       },
+       "lineStyle": 2,
+       "points": "520:575;210:722",
+       "_id": "NjI5=",
+       "nameLabel": {
+        "$ref": "NjMw="
+       },
+       "tailNameLabel": {
+        "$ref": "NjMx="
+       },
+       "headNameLabel": {
+        "$ref": "NjMy="
+       }
+      },
+      {
+       "_type": "ERDRelationshipView",
+       "_parent": {
+        "$ref": "NDE5="
+       },
+       "model": {
+        "$ref": "NjMz="
+       },
+       "subViews": [
+        {
+         "_type": "EdgeLabelView",
+         "_parent": {
+          "$ref": "NjM2="
+         },
+         "model": {
+          "$ref": "NjMz="
+         },
+         "font": "Arial;13;0",
+         "parentStyle": false,
+         "left": 621.3953488372092,
+         "top": 631.5,
+         "height": 13,
+         "alpha": 1.5707963267948966,
+         "distance": 15,
+         "hostEdge": {
+          "$ref": "NjM2="
+         },
+         "edgePosition": 1,
+         "_id": "NjM3=",
+         "text": "applique",
+         "width": 60.0
+        },
+        {
+         "_type": "EdgeLabelView",
+         "_parent": {
+          "$ref": "NjM2="
+         },
+         "model": {
+          "$ref": "NjMz="
+         },
+         "font": "Arial;13;0",
+         "parentStyle": false,
+         "left": 621.3953488372092,
+         "top": 631.5,
+         "height": 13,
+         "alpha": 0.5235987755982988,
+         "distance": 30,
+         "hostEdge": {
+          "$ref": "NjM2="
+         },
+         "edgePosition": 2,
+         "_id": "NjM4=",
+         "visible": false
+        },
+        {
+         "_type": "EdgeLabelView",
+         "_parent": {
+          "$ref": "NjM2="
+         },
+         "model": {
+          "$ref": "NjMz="
+         },
+         "font": "Arial;13;0",
+         "parentStyle": false,
+         "left": 621.3953488372092,
+         "top": 631.5,
+         "height": 13,
+         "alpha": -0.5235987755982988,
+         "distance": 30,
+         "hostEdge": {
+          "$ref": "NjM2="
+         },
+         "edgePosition": 0,
+         "_id": "NjM5=",
+         "visible": false
+        }
+       ],
+       "font": "Arial;13;0",
+       "parentStyle": false,
+       "head": {
+        "$ref": "NTU1="
+       },
+       "tail": {
+        "$ref": "NDkx="
+       },
+       "lineStyle": 2,
+       "points": "621:595;641:700",
+       "_id": "NjM2=",
+       "nameLabel": {
+        "$ref": "NjM3="
+       },
+       "tailNameLabel": {
+        "$ref": "NjM4="
+       },
+       "headNameLabel": {
+        "$ref": "NjM5="
+       }
+      },
+      {
+       "_type": "ERDRelationshipView",
+       "_parent": {
+        "$ref": "NDE5="
+       },
+       "model": {
+        "$ref": "NjQw="
+       },
+       "subViews": [
+        {
+         "_type": "EdgeLabelView",
+         "_parent": {
+          "$ref": "NjQz="
+         },
+         "model": {
+          "$ref": "NjQw="
+         },
+         "font": "Arial;13;0",
+         "parentStyle": false,
+         "left": 115.0,
+         "top": 631.5,
+         "height": 13,
+         "alpha": 1.5707963267948966,
+         "distance": 15,
+         "hostEdge": {
+          "$ref": "NjQz="
+         },
+         "edgePosition": 1,
+         "_id": "NjQ0=",
+         "text": "consomme",
+         "width": 60.0
+        },
+        {
+         "_type": "EdgeLabelView",
+         "_parent": {
+          "$ref": "NjQz="
+         },
+         "model": {
+          "$ref": "NjQw="
+         },
+         "font": "Arial;13;0",
+         "parentStyle": false,
+         "left": 115.0,
+         "top": 631.5,
+         "height": 13,
+         "alpha": 0.5235987755982988,
+         "distance": 30,
+         "hostEdge": {
+          "$ref": "NjQz="
+         },
+         "edgePosition": 2,
+         "_id": "NjQ1=",
+         "visible": false
+        },
+        {
+         "_type": "EdgeLabelView",
+         "_parent": {
+          "$ref": "NjQz="
+         },
+         "model": {
+          "$ref": "NjQw="
+         },
+         "font": "Arial;13;0",
+         "parentStyle": false,
+         "left": 115.0,
+         "top": 631.5,
+         "height": 13,
+         "alpha": -0.5235987755982988,
+         "distance": 30,
+         "hostEdge": {
+          "$ref": "NjQz="
+         },
+         "edgePosition": 0,
+         "_id": "NjQ2=",
+         "visible": false
+        }
+       ],
+       "font": "Arial;13;0",
+       "parentStyle": false,
+       "head": {
+        "$ref": "NTIz="
+       },
+       "tail": {
+        "$ref": "NDc1="
+       },
+       "lineStyle": 2,
+       "points": "125:595;125:700",
+       "_id": "NjQz=",
+       "nameLabel": {
+        "$ref": "NjQ0="
+       },
+       "tailNameLabel": {
+        "$ref": "NjQ1="
+       },
+       "headNameLabel": {
+        "$ref": "NjQ2="
+       }
+      },
+      {
+       "_type": "ERDRelationshipView",
+       "_parent": {
+        "$ref": "NDE5="
+       },
+       "model": {
+        "$ref": "NjQ3="
+       },
+       "subViews": [
+        {
+         "_type": "EdgeLabelView",
+         "_parent": {
+          "$ref": "NjUw="
+         },
+         "model": {
+          "$ref": "NjQ3="
+         },
+         "font": "Arial;13;0",
+         "parentStyle": false,
+         "left": 746.9767441860465,
+         "top": 631.5,
+         "height": 13,
+         "alpha": 1.5707963267948966,
+         "distance": 15,
+         "hostEdge": {
+          "$ref": "NjUw="
+         },
+         "edgePosition": 1,
+         "_id": "NjUx=",
+         "text": "utilise",
+         "width": 53.5
+        },
+        {
+         "_type": "EdgeLabelView",
+         "_parent": {
+          "$ref": "NjUw="
+         },
+         "model": {
+          "$ref": "NjQ3="
+         },
+         "font": "Arial;13;0",
+         "parentStyle": false,
+         "left": 746.9767441860465,
+         "top": 631.5,
+         "height": 13,
+         "alpha": 0.5235987755982988,
+         "distance": 30,
+         "hostEdge": {
+          "$ref": "NjUw="
+         },
+         "edgePosition": 2,
+         "_id": "NjUy=",
+         "visible": false
+        },
+        {
+         "_type": "EdgeLabelView",
+         "_parent": {
+          "$ref": "NjUw="
+         },
+         "model": {
+          "$ref": "NjQ3="
+         },
+         "font": "Arial;13;0",
+         "parentStyle": false,
+         "left": 746.9767441860465,
+         "top": 631.5,
+         "height": 13,
+         "alpha": -0.5235987755982988,
+         "distance": 30,
+         "hostEdge": {
+          "$ref": "NjUw="
+         },
+         "edgePosition": 0,
+         "_id": "NjUz=",
+         "visible": false
+        }
+       ],
+       "font": "Arial;13;0",
+       "parentStyle": false,
+       "head": {
+        "$ref": "NTU1="
+       },
+       "tail": {
+        "$ref": "NTA3="
+       },
+       "lineStyle": 2,
+       "points": "813:595;700:700",
+       "_id": "NjUw=",
+       "nameLabel": {
+        "$ref": "NjUx="
+       },
+       "tailNameLabel": {
+        "$ref": "NjUy="
+       },
+       "headNameLabel": {
+        "$ref": "NjUz="
+       }
+      },
+      {
+       "_type": "ERDRelationshipView",
+       "_parent": {
+        "$ref": "NDE5="
+       },
+       "model": {
+        "$ref": "NjU0="
+       },
+       "subViews": [
+        {
+         "_type": "EdgeLabelView",
+         "_parent": {
+          "$ref": "NjU3="
+         },
+         "model": {
+          "$ref": "NjU0="
+         },
+         "font": "Arial;13;0",
+         "parentStyle": false,
+         "left": 371.9230769230769,
+         "top": 856.5,
+         "height": 13,
+         "alpha": 1.5707963267948966,
+         "distance": 15,
+         "hostEdge": {
+          "$ref": "NjU3="
+         },
+         "edgePosition": 1,
+         "_id": "NjU4=",
+         "text": "génère",
+         "width": 47.0
+        },
+        {
+         "_type": "EdgeLabelView",
+         "_parent": {
+          "$ref": "NjU3="
+         },
+         "model": {
+          "$ref": "NjU0="
+         },
+         "font": "Arial;13;0",
+         "parentStyle": false,
+         "left": 371.9230769230769,
+         "top": 856.5,
+         "height": 13,
+         "alpha": 0.5235987755982988,
+         "distance": 30,
+         "hostEdge": {
+          "$ref": "NjU3="
+         },
+         "edgePosition": 2,
+         "_id": "NjU5=",
+         "visible": false
+        },
+        {
+         "_type": "EdgeLabelView",
+         "_parent": {
+          "$ref": "NjU3="
+         },
+         "model": {
+          "$ref": "NjU0="
+         },
+         "font": "Arial;13;0",
+         "parentStyle": false,
+         "left": 371.9230769230769,
+         "top": 856.5,
+         "height": 13,
+         "alpha": -0.5235987755982988,
+         "distance": 30,
+         "hostEdge": {
+          "$ref": "NjU3="
+         },
+         "edgePosition": 0,
+         "_id": "NjYw=",
+         "visible": false
+        }
+       ],
+       "font": "Arial;13;0",
+       "parentStyle": false,
+       "head": {
+        "$ref": "NTY3="
+       },
+       "tail": {
+        "$ref": "NTM5="
+       },
+       "lineStyle": 2,
+       "points": "374:825;389:920",
+       "_id": "NjU3=",
+       "nameLabel": {
+        "$ref": "NjU4="
+       },
+       "tailNameLabel": {
+        "$ref": "NjU5="
+       },
+       "headNameLabel": {
+        "$ref": "NjYw="
+       }
+      },
+      {
+       "_type": "ERDRelationshipView",
+       "_parent": {
+        "$ref": "NDE5="
+       },
+       "model": {
+        "$ref": "NjYx="
+       },
+       "subViews": [
+        {
+         "_type": "EdgeLabelView",
+         "_parent": {
+          "$ref": "NjY0="
+         },
+         "model": {
+          "$ref": "NjYx="
+         },
+         "font": "Arial;13;0",
+         "parentStyle": false,
+         "left": 247.967032967033,
+         "top": 856.5,
+         "height": 13,
+         "alpha": 1.5707963267948966,
+         "distance": 15,
+         "hostEdge": {
+          "$ref": "NjY0="
+         },
+         "edgePosition": 1,
+         "_id": "NjY1=",
+         "text": "débite",
+         "width": 47.0
+        },
+        {
+         "_type": "EdgeLabelView",
+         "_parent": {
+          "$ref": "NjY0="
+         },
+         "model": {
+          "$ref": "NjYx="
+         },
+         "font": "Arial;13;0",
+         "parentStyle": false,
+         "left": 247.967032967033,
+         "top": 856.5,
+         "height": 13,
+         "alpha": 0.5235987755982988,
+         "distance": 30,
+         "hostEdge": {
+          "$ref": "NjY0="
+         },
+         "edgePosition": 2,
+         "_id": "NjY2=",
+         "visible": false
+        },
+        {
+         "_type": "EdgeLabelView",
+         "_parent": {
+          "$ref": "NjY0="
+         },
+         "model": {
+          "$ref": "NjYx="
+         },
+         "font": "Arial;13;0",
+         "parentStyle": false,
+         "left": 247.967032967033,
+         "top": 856.5,
+         "height": 13,
+         "alpha": -0.5235987755982988,
+         "distance": 30,
+         "hostEdge": {
+          "$ref": "NjY0="
+         },
+         "edgePosition": 0,
+         "_id": "NjY3=",
+         "visible": false
+        }
+       ],
+       "font": "Arial;13;0",
+       "parentStyle": false,
+       "head": {
+        "$ref": "NTY3="
+       },
+       "tail": {
+        "$ref": "NTIz="
+       },
+       "lineStyle": 2,
+       "points": "200:825;315:920",
+       "_id": "NjY0=",
+       "nameLabel": {
+        "$ref": "NjY1="
+       },
+       "tailNameLabel": {
+        "$ref": "NjY2="
+       },
+       "headNameLabel": {
+        "$ref": "NjY3="
+       }
+      },
+      {
+       "_type": "ERDRelationshipView",
+       "_parent": {
+        "$ref": "NDE5="
+       },
+       "model": {
+        "$ref": "NjY4="
+       },
+       "subViews": [
+        {
+         "_type": "EdgeLabelView",
+         "_parent": {
+          "$ref": "Njcx="
+         },
+         "model": {
+          "$ref": "NjY4="
+         },
+         "font": "Arial;13;0",
+         "parentStyle": false,
+         "left": 496.72131147540983,
+         "top": 741.5,
+         "height": 13,
+         "alpha": 1.5707963267948966,
+         "distance": 15,
+         "hostEdge": {
+          "$ref": "Njcx="
+         },
+         "edgePosition": 1,
+         "_id": "Njcy=",
+         "text": "historique",
+         "width": 73.0
+        },
+        {
+         "_type": "EdgeLabelView",
+         "_parent": {
+          "$ref": "Njcx="
+         },
+         "model": {
+          "$ref": "NjY4="
+         },
+         "font": "Arial;13;0",
+         "parentStyle": false,
+         "left": 496.72131147540983,
+         "top": 741.5,
+         "height": 13,
+         "alpha": 0.5235987755982988,
+         "distance": 30,
+         "hostEdge": {
+          "$ref": "Njcx="
+         },
+         "edgePosition": 2,
+         "_id": "Njcz=",
+         "visible": false
+        },
+        {
+         "_type": "EdgeLabelView",
+         "_parent": {
+          "$ref": "Njcx="
+         },
+         "model": {
+          "$ref": "NjY4="
+         },
+         "font": "Arial;13;0",
+         "parentStyle": false,
+         "left": 496.72131147540983,
+         "top": 741.5,
+         "height": 13,
+         "alpha": -0.5235987755982988,
+         "distance": 30,
+         "hostEdge": {
+          "$ref": "Njcx="
+         },
+         "edgePosition": 0,
+         "_id": "Njc0=",
+         "visible": false
+        }
+       ],
+       "font": "Arial;13;0",
+       "parentStyle": false,
+       "head": {
+        "$ref": "NTY3="
+       },
+       "tail": {
+        "$ref": "NDkx="
+       },
+       "lineStyle": 2,
+       "points": "581:595;432:920",
+       "_id": "Njcx=",
+       "nameLabel": {
+        "$ref": "Njcy="
+       },
+       "tailNameLabel": {
+        "$ref": "Njcz="
+       },
+       "headNameLabel": {
+        "$ref": "Njc0="
+       }
+      }
+     ],
+     "_id": "NDE5="
+    },
+    {
+     "_type": "ERDEntity",
+     "_parent": {
+      "$ref": "NDE4="
+     },
+     "name": "USERS",
+     "columns": [
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NDIw="
+       },
+       "name": "id",
+       "type": "bigint",
+       "_id": "NDI0=",
+       "length": 0,
+       "primaryKey": true
+      },
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NDIw="
+       },
+       "name": "nom",
+       "type": "string",
+       "_id": "NDI2=",
+       "length": 0
+      },
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NDIw="
+       },
+       "name": "email",
+       "type": "string",
+       "_id": "NDI4=",
+       "length": 0,
+       "uniqueKey": true
+      },
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NDIw="
+       },
+       "name": "password",
+       "type": "string",
+       "_id": "NDMw=",
+       "length": 0
+      },
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NDIw="
+       },
+       "name": "role",
+       "type": "string",
+       "_id": "NDMy=",
+       "length": 0
+      },
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NDIw="
+       },
+       "name": "created_at",
+       "type": "datetime",
+       "_id": "NDM0=",
+       "length": 0
+      }
+     ],
+     "_id": "NDIw=",
+     "ownedElements": [
+      {
+       "_type": "ERDRelationship",
+       "_parent": {
+        "$ref": "NDIw="
+       },
+       "end1": {
+        "_type": "ERDRelationshipEnd",
+        "_parent": {
+         "$ref": "NTg0="
+        },
+        "reference": {
+         "$ref": "NDIw="
+        },
+        "cardinality": "1",
+        "_id": "NTg1="
+       },
+       "end2": {
+        "_type": "ERDRelationshipEnd",
+        "_parent": {
+         "$ref": "NTg0="
+        },
+        "reference": {
+         "$ref": "NDYy="
+        },
+        "cardinality": "0..1",
+        "_id": "NTg2="
+       },
+       "_id": "NTg0="
+      },
+      {
+       "_type": "ERDRelationship",
+       "_parent": {
+        "$ref": "NDIw="
+       },
+       "end1": {
+        "_type": "ERDRelationshipEnd",
+        "_parent": {
+         "$ref": "NTkx="
+        },
+        "reference": {
+         "$ref": "NDIw="
+        },
+        "cardinality": "1",
+        "_id": "NTky="
+       },
+       "end2": {
+        "_type": "ERDRelationshipEnd",
+        "_parent": {
+         "$ref": "NTkx="
+        },
+        "reference": {
+         "$ref": "NDQ4="
+        },
+        "cardinality": "0..*",
+        "_id": "NTkz="
+       },
+       "_id": "NTkx="
+      },
+      {
+       "_type": "ERDRelationship",
+       "_parent": {
+        "$ref": "NDIw="
+       },
+       "end1": {
+        "_type": "ERDRelationshipEnd",
+        "_parent": {
+         "$ref": "NTk4="
+        },
+        "reference": {
+         "$ref": "NDIw="
+        },
+        "cardinality": "1",
+        "_id": "NTk5="
+       },
+       "end2": {
+        "_type": "ERDRelationshipEnd",
+        "_parent": {
+         "$ref": "NTk4="
+        },
+        "reference": {
+         "$ref": "NTM4="
+        },
+        "cardinality": "0..*",
+        "_id": "NjAw="
+       },
+       "_id": "NTk4="
+      }
+     ]
+    },
+    {
+     "_type": "ERDEntity",
+     "_parent": {
+      "$ref": "NDE4="
+     },
+     "name": "NIVEAUX",
+     "columns": [
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NDM2="
+       },
+       "name": "id",
+       "type": "bigint",
+       "_id": "NDQw=",
+       "length": 0,
+       "primaryKey": true
+      },
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NDM2="
+       },
+       "name": "nom",
+       "type": "string",
+       "_id": "NDQy=",
+       "length": 0
+      },
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NDM2="
+       },
+       "name": "seuil_points",
+       "type": "int",
+       "_id": "NDQ0=",
+       "length": 0
+      },
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NDM2="
+       },
+       "name": "taux_bonus",
+       "type": "decimal",
+       "_id": "NDQ2=",
+       "length": 0
+      }
+     ],
+     "_id": "NDM2=",
+     "ownedElements": [
+      {
+       "_type": "ERDRelationship",
+       "_parent": {
+        "$ref": "NDM2="
+       },
+       "end1": {
+        "_type": "ERDRelationshipEnd",
+        "_parent": {
+         "$ref": "NjEy="
+        },
+        "reference": {
+         "$ref": "NDM2="
+        },
+        "cardinality": "1",
+        "_id": "NjEz="
+       },
+       "end2": {
+        "_type": "ERDRelationshipEnd",
+        "_parent": {
+         "$ref": "NjEy="
+        },
+        "reference": {
+         "$ref": "NDkw="
+        },
+        "cardinality": "0..*",
+        "_id": "NjE0="
+       },
+       "_id": "NjEy="
+      }
+     ]
+    },
+    {
+     "_type": "ERDEntity",
+     "_parent": {
+      "$ref": "NDE4="
+     },
+     "name": "NOTIFICATIONS",
+     "columns": [
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NDQ4="
+       },
+       "name": "id",
+       "type": "bigint",
+       "_id": "NDUy=",
+       "length": 0,
+       "primaryKey": true
+      },
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NDQ4="
+       },
+       "name": "user_id",
+       "type": "bigint",
+       "_id": "NDU0=",
+       "length": 0,
+       "foreignKey": true,
+       "referenceTo": {
+        "$ref": "NDI0="
+       }
+      },
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NDQ4="
+       },
+       "name": "message",
+       "type": "string",
+       "_id": "NDU2=",
+       "length": 0
+      },
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NDQ4="
+       },
+       "name": "lu",
+       "type": "boolean",
+       "_id": "NDU4=",
+       "length": 0
+      },
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NDQ4="
+       },
+       "name": "created_at",
+       "type": "datetime",
+       "_id": "NDYw=",
+       "length": 0
+      }
+     ],
+     "_id": "NDQ4="
+    },
+    {
+     "_type": "ERDEntity",
+     "_parent": {
+      "$ref": "NDE4="
+     },
+     "name": "CLIENTS",
+     "columns": [
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NDYy="
+       },
+       "name": "id",
+       "type": "bigint",
+       "_id": "NDY2=",
+       "length": 0,
+       "primaryKey": true
+      },
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NDYy="
+       },
+       "name": "user_id",
+       "type": "bigint",
+       "_id": "NDY4=",
+       "length": 0,
+       "foreignKey": true,
+       "referenceTo": {
+        "$ref": "NDI0="
+       }
+      },
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NDYy="
+       },
+       "name": "telephone",
+       "type": "string",
+       "_id": "NDcw=",
+       "length": 0
+      },
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NDYy="
+       },
+       "name": "date_inscription",
+       "type": "date",
+       "_id": "NDcy=",
+       "length": 0
+      }
+     ],
+     "_id": "NDYy=",
+     "ownedElements": [
+      {
+       "_type": "ERDRelationship",
+       "_parent": {
+        "$ref": "NDYy="
+       },
+       "end1": {
+        "_type": "ERDRelationshipEnd",
+        "_parent": {
+         "$ref": "NjA1="
+        },
+        "reference": {
+         "$ref": "NDYy="
+        },
+        "cardinality": "1",
+        "_id": "NjA2="
+       },
+       "end2": {
+        "_type": "ERDRelationshipEnd",
+        "_parent": {
+         "$ref": "NjA1="
+        },
+        "reference": {
+         "$ref": "NDkw="
+        },
+        "cardinality": "0..1",
+        "_id": "NjA3="
+       },
+       "_id": "NjA1="
+      }
+     ]
+    },
+    {
+     "_type": "ERDEntity",
+     "_parent": {
+      "$ref": "NDE4="
+     },
+     "name": "RECOMPENSES",
+     "columns": [
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NDc0="
+       },
+       "name": "id",
+       "type": "bigint",
+       "_id": "NDc4=",
+       "length": 0,
+       "primaryKey": true
+      },
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NDc0="
+       },
+       "name": "nom",
+       "type": "string",
+       "_id": "NDgw=",
+       "length": 0
+      },
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NDc0="
+       },
+       "name": "description",
+       "type": "string",
+       "_id": "NDgy=",
+       "length": 0
+      },
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NDc0="
+       },
+       "name": "cout_points",
+       "type": "int",
+       "_id": "NDg0=",
+       "length": 0
+      },
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NDc0="
+       },
+       "name": "stock",
+       "type": "int",
+       "_id": "NDg2=",
+       "length": 0
+      },
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NDc0="
+       },
+       "name": "actif",
+       "type": "boolean",
+       "_id": "NDg4=",
+       "length": 0
+      }
+     ],
+     "_id": "NDc0=",
+     "ownedElements": [
+      {
+       "_type": "ERDRelationship",
+       "_parent": {
+        "$ref": "NDc0="
+       },
+       "end1": {
+        "_type": "ERDRelationshipEnd",
+        "_parent": {
+         "$ref": "NjQw="
+        },
+        "reference": {
+         "$ref": "NDc0="
+        },
+        "cardinality": "1",
+        "_id": "NjQx="
+       },
+       "end2": {
+        "_type": "ERDRelationshipEnd",
+        "_parent": {
+         "$ref": "NjQw="
+        },
+        "reference": {
+         "$ref": "NTIy="
+        },
+        "cardinality": "0..*",
+        "_id": "NjQy="
+       },
+       "_id": "NjQw="
+      }
+     ]
+    },
+    {
+     "_type": "ERDEntity",
+     "_parent": {
+      "$ref": "NDE4="
+     },
+     "name": "CARTES",
+     "columns": [
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NDkw="
+       },
+       "name": "id",
+       "type": "bigint",
+       "_id": "NDk0=",
+       "length": 0,
+       "primaryKey": true
+      },
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NDkw="
+       },
+       "name": "client_id",
+       "type": "bigint",
+       "_id": "NDk2=",
+       "length": 0,
+       "foreignKey": true,
+       "referenceTo": {
+        "$ref": "NDY2="
+       }
+      },
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NDkw="
+       },
+       "name": "niveau_id",
+       "type": "bigint",
+       "_id": "NDk4=",
+       "length": 0,
+       "foreignKey": true,
+       "referenceTo": {
+        "$ref": "NDQw="
+       }
+      },
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NDkw="
+       },
+       "name": "numero",
+       "type": "string",
+       "_id": "NTAw=",
+       "length": 0,
+       "uniqueKey": true
+      },
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NDkw="
+       },
+       "name": "solde_points",
+       "type": "int",
+       "_id": "NTAy=",
+       "length": 0
+      },
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NDkw="
+       },
+       "name": "date_creation",
+       "type": "date",
+       "_id": "NTA0=",
+       "length": 0
+      }
+     ],
+     "_id": "NDkw=",
+     "ownedElements": [
+      {
+       "_type": "ERDRelationship",
+       "_parent": {
+        "$ref": "NDkw="
+       },
+       "end1": {
+        "_type": "ERDRelationshipEnd",
+        "_parent": {
+         "$ref": "NjE5="
+        },
+        "reference": {
+         "$ref": "NDkw="
+        },
+        "cardinality": "1",
+        "_id": "NjIw="
+       },
+       "end2": {
+        "_type": "ERDRelationshipEnd",
+        "_parent": {
+         "$ref": "NjE5="
+        },
+        "reference": {
+         "$ref": "NTM4="
+        },
+        "cardinality": "0..*",
+        "_id": "NjIx="
+       },
+       "_id": "NjE5="
+      },
+      {
+       "_type": "ERDRelationship",
+       "_parent": {
+        "$ref": "NDkw="
+       },
+       "end1": {
+        "_type": "ERDRelationshipEnd",
+        "_parent": {
+         "$ref": "NjI2="
+        },
+        "reference": {
+         "$ref": "NDkw="
+        },
+        "cardinality": "1",
+        "_id": "NjI3="
+       },
+       "end2": {
+        "_type": "ERDRelationshipEnd",
+        "_parent": {
+         "$ref": "NjI2="
+        },
+        "reference": {
+         "$ref": "NTIy="
+        },
+        "cardinality": "0..*",
+        "_id": "NjI4="
+       },
+       "_id": "NjI2="
+      },
+      {
+       "_type": "ERDRelationship",
+       "_parent": {
+        "$ref": "NDkw="
+       },
+       "end1": {
+        "_type": "ERDRelationshipEnd",
+        "_parent": {
+         "$ref": "NjMz="
+        },
+        "reference": {
+         "$ref": "NDkw="
+        },
+        "cardinality": "1",
+        "_id": "NjM0="
+       },
+       "end2": {
+        "_type": "ERDRelationshipEnd",
+        "_parent": {
+         "$ref": "NjMz="
+        },
+        "reference": {
+         "$ref": "NTU0="
+        },
+        "cardinality": "0..*",
+        "_id": "NjM1="
+       },
+       "_id": "NjMz="
+      },
+      {
+       "_type": "ERDRelationship",
+       "_parent": {
+        "$ref": "NDkw="
+       },
+       "end1": {
+        "_type": "ERDRelationshipEnd",
+        "_parent": {
+         "$ref": "NjY4="
+        },
+        "reference": {
+         "$ref": "NDkw="
+        },
+        "cardinality": "1",
+        "_id": "NjY5="
+       },
+       "end2": {
+        "_type": "ERDRelationshipEnd",
+        "_parent": {
+         "$ref": "NjY4="
+        },
+        "reference": {
+         "$ref": "NTY2="
+        },
+        "cardinality": "0..*",
+        "_id": "Njcw="
+       },
+       "_id": "NjY4="
+      }
+     ]
+    },
+    {
+     "_type": "ERDEntity",
+     "_parent": {
+      "$ref": "NDE4="
+     },
+     "name": "COUPONS",
+     "columns": [
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NTA2="
+       },
+       "name": "id",
+       "type": "bigint",
+       "_id": "NTEw=",
+       "length": 0,
+       "primaryKey": true
+      },
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NTA2="
+       },
+       "name": "code",
+       "type": "string",
+       "_id": "NTEy=",
+       "length": 0,
+       "uniqueKey": true
+      },
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NTA2="
+       },
+       "name": "type_remise",
+       "type": "string",
+       "_id": "NTE0=",
+       "length": 0
+      },
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NTA2="
+       },
+       "name": "valeur",
+       "type": "decimal",
+       "_id": "NTE2=",
+       "length": 0
+      },
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NTA2="
+       },
+       "name": "date_expiration",
+       "type": "date",
+       "_id": "NTE4=",
+       "length": 0
+      },
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NTA2="
+       },
+       "name": "actif",
+       "type": "boolean",
+       "_id": "NTIw=",
+       "length": 0
+      }
+     ],
+     "_id": "NTA2=",
+     "ownedElements": [
+      {
+       "_type": "ERDRelationship",
+       "_parent": {
+        "$ref": "NTA2="
+       },
+       "end1": {
+        "_type": "ERDRelationshipEnd",
+        "_parent": {
+         "$ref": "NjQ3="
+        },
+        "reference": {
+         "$ref": "NTA2="
+        },
+        "cardinality": "1",
+        "_id": "NjQ4="
+       },
+       "end2": {
+        "_type": "ERDRelationshipEnd",
+        "_parent": {
+         "$ref": "NjQ3="
+        },
+        "reference": {
+         "$ref": "NTU0="
+        },
+        "cardinality": "0..*",
+        "_id": "NjQ5="
+       },
+       "_id": "NjQ3="
+      }
+     ]
+    },
+    {
+     "_type": "ERDEntity",
+     "_parent": {
+      "$ref": "NDE4="
+     },
+     "name": "ECHANGES",
+     "columns": [
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NTIy="
+       },
+       "name": "id",
+       "type": "bigint",
+       "_id": "NTI2=",
+       "length": 0,
+       "primaryKey": true
+      },
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NTIy="
+       },
+       "name": "carte_id",
+       "type": "bigint",
+       "_id": "NTI4=",
+       "length": 0,
+       "foreignKey": true,
+       "referenceTo": {
+        "$ref": "NDk0="
+       }
+      },
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NTIy="
+       },
+       "name": "recompense_id",
+       "type": "bigint",
+       "_id": "NTMw=",
+       "length": 0,
+       "foreignKey": true,
+       "referenceTo": {
+        "$ref": "NDc4="
+       }
+      },
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NTIy="
+       },
+       "name": "points_utilises",
+       "type": "int",
+       "_id": "NTMy=",
+       "length": 0
+      },
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NTIy="
+       },
+       "name": "statut",
+       "type": "string",
+       "_id": "NTM0=",
+       "length": 0
+      },
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NTIy="
+       },
+       "name": "date_echange",
+       "type": "datetime",
+       "_id": "NTM2=",
+       "length": 0
+      }
+     ],
+     "_id": "NTIy=",
+     "ownedElements": [
+      {
+       "_type": "ERDRelationship",
+       "_parent": {
+        "$ref": "NTIy="
+       },
+       "end1": {
+        "_type": "ERDRelationshipEnd",
+        "_parent": {
+         "$ref": "NjYx="
+        },
+        "reference": {
+         "$ref": "NTIy="
+        },
+        "cardinality": "0..1",
+        "_id": "NjYy="
+       },
+       "end2": {
+        "_type": "ERDRelationshipEnd",
+        "_parent": {
+         "$ref": "NjYx="
+        },
+        "reference": {
+         "$ref": "NTY2="
+        },
+        "cardinality": "0..*",
+        "_id": "NjYz="
+       },
+       "_id": "NjYx="
+      }
+     ]
+    },
+    {
+     "_type": "ERDEntity",
+     "_parent": {
+      "$ref": "NDE4="
+     },
+     "name": "ACHATS",
+     "columns": [
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NTM4="
+       },
+       "name": "id",
+       "type": "bigint",
+       "_id": "NTQy=",
+       "length": 0,
+       "primaryKey": true
+      },
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NTM4="
+       },
+       "name": "carte_id",
+       "type": "bigint",
+       "_id": "NTQ0=",
+       "length": 0,
+       "foreignKey": true,
+       "referenceTo": {
+        "$ref": "NDk0="
+       }
+      },
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NTM4="
+       },
+       "name": "caissier_id",
+       "type": "bigint",
+       "_id": "NTQ2=",
+       "length": 0,
+       "foreignKey": true,
+       "referenceTo": {
+        "$ref": "NDI0="
+       }
+      },
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NTM4="
+       },
+       "name": "montant",
+       "type": "decimal",
+       "_id": "NTQ4=",
+       "length": 0
+      },
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NTM4="
+       },
+       "name": "points_gagnes",
+       "type": "int",
+       "_id": "NTUw=",
+       "length": 0
+      },
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NTM4="
+       },
+       "name": "date_achat",
+       "type": "datetime",
+       "_id": "NTUy=",
+       "length": 0
+      }
+     ],
+     "_id": "NTM4=",
+     "ownedElements": [
+      {
+       "_type": "ERDRelationship",
+       "_parent": {
+        "$ref": "NTM4="
+       },
+       "end1": {
+        "_type": "ERDRelationshipEnd",
+        "_parent": {
+         "$ref": "NjU0="
+        },
+        "reference": {
+         "$ref": "NTM4="
+        },
+        "cardinality": "0..1",
+        "_id": "NjU1="
+       },
+       "end2": {
+        "_type": "ERDRelationshipEnd",
+        "_parent": {
+         "$ref": "NjU0="
+        },
+        "reference": {
+         "$ref": "NTY2="
+        },
+        "cardinality": "0..*",
+        "_id": "NjU2="
+       },
+       "_id": "NjU0="
+      }
+     ]
+    },
+    {
+     "_type": "ERDEntity",
+     "_parent": {
+      "$ref": "NDE4="
+     },
+     "name": "COUPON_UTILISATIONS",
+     "columns": [
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NTU0="
+       },
+       "name": "id",
+       "type": "bigint",
+       "_id": "NTU4=",
+       "length": 0,
+       "primaryKey": true
+      },
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NTU0="
+       },
+       "name": "coupon_id",
+       "type": "bigint",
+       "_id": "NTYw=",
+       "length": 0,
+       "foreignKey": true,
+       "referenceTo": {
+        "$ref": "NTEw="
+       }
+      },
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NTU0="
+       },
+       "name": "carte_id",
+       "type": "bigint",
+       "_id": "NTYy=",
+       "length": 0,
+       "foreignKey": true,
+       "referenceTo": {
+        "$ref": "NDk0="
+       }
+      },
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NTU0="
+       },
+       "name": "date_utilisation",
+       "type": "datetime",
+       "_id": "NTY0=",
+       "length": 0
+      }
+     ],
+     "_id": "NTU0="
+    },
+    {
+     "_type": "ERDEntity",
+     "_parent": {
+      "$ref": "NDE4="
+     },
+     "name": "MOUVEMENTS_POINTS",
+     "columns": [
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NTY2="
+       },
+       "name": "id",
+       "type": "bigint",
+       "_id": "NTcw=",
+       "length": 0,
+       "primaryKey": true
+      },
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NTY2="
+       },
+       "name": "carte_id",
+       "type": "bigint",
+       "_id": "NTcy=",
+       "length": 0,
+       "foreignKey": true,
+       "referenceTo": {
+        "$ref": "NDk0="
+       }
+      },
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NTY2="
+       },
+       "name": "achat_id",
+       "type": "bigint",
+       "_id": "NTc0=",
+       "length": 0,
+       "foreignKey": true,
+       "referenceTo": {
+        "$ref": "NTQy="
+       }
+      },
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NTY2="
+       },
+       "name": "echange_id",
+       "type": "bigint",
+       "_id": "NTc2=",
+       "length": 0,
+       "foreignKey": true,
+       "referenceTo": {
+        "$ref": "NTI2="
+       }
+      },
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NTY2="
+       },
+       "name": "type",
+       "type": "string",
+       "_id": "NTc4=",
+       "length": 0
+      },
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NTY2="
+       },
+       "name": "nombre_points",
+       "type": "int",
+       "_id": "NTgw=",
+       "length": 0
+      },
+      {
+       "_type": "ERDColumn",
+       "_parent": {
+        "$ref": "NTY2="
+       },
+       "name": "date_mouvement",
+       "type": "datetime",
+       "_id": "NTgy=",
+       "length": 0
+      }
+     ],
+     "_id": "NTY2="
+    }
+   ],
+   "_id": "NDE4="
+  }
+ ],
+ "_id": "NDE3="
+}

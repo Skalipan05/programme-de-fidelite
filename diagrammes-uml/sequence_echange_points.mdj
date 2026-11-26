@@ -1,0 +1,2019 @@
+{
+ "_type": "Project",
+ "name": "Programme de fidélité — Échanger des points",
+ "ownedElements": [
+  {
+   "_type": "UMLModel",
+   "_parent": {
+    "$ref": "ODc5="
+   },
+   "name": "Model",
+   "ownedElements": [
+    {
+     "_type": "UMLInteraction",
+     "_parent": {
+      "$ref": "ODgw="
+     },
+     "name": "Échanger des points",
+     "ownedElements": [
+      {
+       "_type": "UMLSequenceDiagram",
+       "_parent": {
+        "$ref": "ODgx="
+       },
+       "name": "Échanger des points",
+       "showSequenceNumber": true,
+       "ownedViews": [
+        {
+         "_type": "UMLSeqLifelineView",
+         "_parent": {
+          "$ref": "ODgy="
+         },
+         "model": {
+          "$ref": "ODgz="
+         },
+         "subViews": [
+          {
+           "_type": "UMLNameCompartmentView",
+           "_parent": {
+            "$ref": "ODg0="
+           },
+           "model": {
+            "$ref": "ODgz="
+           },
+           "subViews": [
+            {
+             "_type": "LabelView",
+             "_parent": {
+              "$ref": "ODg1="
+             },
+             "font": "Arial;13;0",
+             "parentStyle": true,
+             "left": 75,
+             "top": 47,
+             "height": 13,
+             "_id": "ODg2=",
+             "visible": false
+            },
+            {
+             "_type": "LabelView",
+             "_parent": {
+              "$ref": "ODg1="
+             },
+             "font": "Arial;13;1",
+             "parentStyle": true,
+             "left": 75,
+             "top": 47,
+             "width": 52,
+             "height": 13,
+             "_id": "ODg3=",
+             "text": "Client"
+            },
+            {
+             "_type": "LabelView",
+             "_parent": {
+              "$ref": "ODg1="
+             },
+             "font": "Arial;13;0",
+             "parentStyle": true,
+             "left": 75,
+             "top": 47,
+             "height": 13,
+             "_id": "ODg4=",
+             "visible": false
+            },
+            {
+             "_type": "LabelView",
+             "_parent": {
+              "$ref": "ODg1="
+             },
+             "font": "Arial;13;0",
+             "parentStyle": true,
+             "left": 75,
+             "top": 47,
+             "width": 52,
+             "height": 13,
+             "_id": "ODg5=",
+             "visible": false,
+             "horizontalAlignment": 1
+            }
+           ],
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 70,
+           "top": 47,
+           "width": 150,
+           "height": 40,
+           "_id": "ODg1=",
+           "stereotypeLabel": {
+            "$ref": "ODg2="
+           },
+           "nameLabel": {
+            "$ref": "ODg3="
+           },
+           "namespaceLabel": {
+            "$ref": "ODg4="
+           },
+           "propertyLabel": {
+            "$ref": "ODg5="
+           }
+          },
+          {
+           "_type": "UMLLinePartView",
+           "_parent": {
+            "$ref": "ODg0="
+           },
+           "model": {
+            "$ref": "ODgz="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": false,
+           "left": 145.0,
+           "top": 121,
+           "width": 1,
+           "height": 711,
+           "_id": "ODkw="
+          }
+         ],
+         "font": "Arial;13;0",
+         "parentStyle": false,
+         "left": 70,
+         "top": 40,
+         "width": 150,
+         "height": 792,
+         "_id": "ODg0=",
+         "nameCompartment": {
+          "$ref": "ODg1="
+         },
+         "linePart": {
+          "$ref": "ODkw="
+         }
+        },
+        {
+         "_type": "UMLSeqLifelineView",
+         "_parent": {
+          "$ref": "ODgy="
+         },
+         "model": {
+          "$ref": "ODkx="
+         },
+         "subViews": [
+          {
+           "_type": "UMLNameCompartmentView",
+           "_parent": {
+            "$ref": "ODky="
+           },
+           "model": {
+            "$ref": "ODkx="
+           },
+           "subViews": [
+            {
+             "_type": "LabelView",
+             "_parent": {
+              "$ref": "ODkz="
+             },
+             "font": "Arial;13;0",
+             "parentStyle": true,
+             "left": 335,
+             "top": 47,
+             "height": 13,
+             "_id": "ODk0=",
+             "visible": false
+            },
+            {
+             "_type": "LabelView",
+             "_parent": {
+              "$ref": "ODkz="
+             },
+             "font": "Arial;13;1",
+             "parentStyle": true,
+             "left": 335,
+             "top": 47,
+             "width": 45,
+             "height": 13,
+             "_id": "ODk1=",
+             "text": "React"
+            },
+            {
+             "_type": "LabelView",
+             "_parent": {
+              "$ref": "ODkz="
+             },
+             "font": "Arial;13;0",
+             "parentStyle": true,
+             "left": 335,
+             "top": 47,
+             "height": 13,
+             "_id": "ODk2=",
+             "visible": false
+            },
+            {
+             "_type": "LabelView",
+             "_parent": {
+              "$ref": "ODkz="
+             },
+             "font": "Arial;13;0",
+             "parentStyle": true,
+             "left": 335,
+             "top": 47,
+             "width": 45,
+             "height": 13,
+             "_id": "ODk3=",
+             "visible": false,
+             "horizontalAlignment": 1
+            }
+           ],
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 330,
+           "top": 47,
+           "width": 150,
+           "height": 40,
+           "_id": "ODkz=",
+           "stereotypeLabel": {
+            "$ref": "ODk0="
+           },
+           "nameLabel": {
+            "$ref": "ODk1="
+           },
+           "namespaceLabel": {
+            "$ref": "ODk2="
+           },
+           "propertyLabel": {
+            "$ref": "ODk3="
+           }
+          },
+          {
+           "_type": "UMLLinePartView",
+           "_parent": {
+            "$ref": "ODky="
+           },
+           "model": {
+            "$ref": "ODkx="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": false,
+           "left": 405.0,
+           "top": 121,
+           "width": 1,
+           "height": 711,
+           "_id": "ODk4="
+          }
+         ],
+         "font": "Arial;13;0",
+         "parentStyle": false,
+         "left": 330,
+         "top": 40,
+         "width": 150,
+         "height": 792,
+         "_id": "ODky=",
+         "nameCompartment": {
+          "$ref": "ODkz="
+         },
+         "linePart": {
+          "$ref": "ODk4="
+         }
+        },
+        {
+         "_type": "UMLSeqLifelineView",
+         "_parent": {
+          "$ref": "ODgy="
+         },
+         "model": {
+          "$ref": "ODk5="
+         },
+         "subViews": [
+          {
+           "_type": "UMLNameCompartmentView",
+           "_parent": {
+            "$ref": "OTAw="
+           },
+           "model": {
+            "$ref": "ODk5="
+           },
+           "subViews": [
+            {
+             "_type": "LabelView",
+             "_parent": {
+              "$ref": "OTAx="
+             },
+             "font": "Arial;13;0",
+             "parentStyle": true,
+             "left": 635,
+             "top": 47,
+             "height": 13,
+             "_id": "OTAy=",
+             "visible": false
+            },
+            {
+             "_type": "LabelView",
+             "_parent": {
+              "$ref": "OTAx="
+             },
+             "font": "Arial;13;1",
+             "parentStyle": true,
+             "left": 635,
+             "top": 47,
+             "width": 87,
+             "height": 13,
+             "_id": "OTAz=",
+             "text": "API Laravel"
+            },
+            {
+             "_type": "LabelView",
+             "_parent": {
+              "$ref": "OTAx="
+             },
+             "font": "Arial;13;0",
+             "parentStyle": true,
+             "left": 635,
+             "top": 47,
+             "height": 13,
+             "_id": "OTA0=",
+             "visible": false
+            },
+            {
+             "_type": "LabelView",
+             "_parent": {
+              "$ref": "OTAx="
+             },
+             "font": "Arial;13;0",
+             "parentStyle": true,
+             "left": 635,
+             "top": 47,
+             "width": 87,
+             "height": 13,
+             "_id": "OTA1=",
+             "visible": false,
+             "horizontalAlignment": 1
+            }
+           ],
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 630,
+           "top": 47,
+           "width": 150,
+           "height": 40,
+           "_id": "OTAx=",
+           "stereotypeLabel": {
+            "$ref": "OTAy="
+           },
+           "nameLabel": {
+            "$ref": "OTAz="
+           },
+           "namespaceLabel": {
+            "$ref": "OTA0="
+           },
+           "propertyLabel": {
+            "$ref": "OTA1="
+           }
+          },
+          {
+           "_type": "UMLLinePartView",
+           "_parent": {
+            "$ref": "OTAw="
+           },
+           "model": {
+            "$ref": "ODk5="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": false,
+           "left": 705.0,
+           "top": 121,
+           "width": 1,
+           "height": 711,
+           "_id": "OTA2="
+          }
+         ],
+         "font": "Arial;13;0",
+         "parentStyle": false,
+         "left": 630,
+         "top": 40,
+         "width": 150,
+         "height": 792,
+         "_id": "OTAw=",
+         "nameCompartment": {
+          "$ref": "OTAx="
+         },
+         "linePart": {
+          "$ref": "OTA2="
+         }
+        },
+        {
+         "_type": "UMLSeqLifelineView",
+         "_parent": {
+          "$ref": "ODgy="
+         },
+         "model": {
+          "$ref": "OTA3="
+         },
+         "subViews": [
+          {
+           "_type": "UMLNameCompartmentView",
+           "_parent": {
+            "$ref": "OTA4="
+           },
+           "model": {
+            "$ref": "OTA3="
+           },
+           "subViews": [
+            {
+             "_type": "LabelView",
+             "_parent": {
+              "$ref": "OTA5="
+             },
+             "font": "Arial;13;0",
+             "parentStyle": true,
+             "left": 935,
+             "top": 47,
+             "height": 13,
+             "_id": "OTEw=",
+             "visible": false
+            },
+            {
+             "_type": "LabelView",
+             "_parent": {
+              "$ref": "OTA5="
+             },
+             "font": "Arial;13;1",
+             "parentStyle": true,
+             "left": 935,
+             "top": 47,
+             "width": 45,
+             "height": 13,
+             "_id": "OTEx=",
+             "text": "MySQL"
+            },
+            {
+             "_type": "LabelView",
+             "_parent": {
+              "$ref": "OTA5="
+             },
+             "font": "Arial;13;0",
+             "parentStyle": true,
+             "left": 935,
+             "top": 47,
+             "height": 13,
+             "_id": "OTEy=",
+             "visible": false
+            },
+            {
+             "_type": "LabelView",
+             "_parent": {
+              "$ref": "OTA5="
+             },
+             "font": "Arial;13;0",
+             "parentStyle": true,
+             "left": 935,
+             "top": 47,
+             "width": 45,
+             "height": 13,
+             "_id": "OTEz=",
+             "visible": false,
+             "horizontalAlignment": 1
+            }
+           ],
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 930,
+           "top": 47,
+           "width": 150,
+           "height": 40,
+           "_id": "OTA5=",
+           "stereotypeLabel": {
+            "$ref": "OTEw="
+           },
+           "nameLabel": {
+            "$ref": "OTEx="
+           },
+           "namespaceLabel": {
+            "$ref": "OTEy="
+           },
+           "propertyLabel": {
+            "$ref": "OTEz="
+           }
+          },
+          {
+           "_type": "UMLLinePartView",
+           "_parent": {
+            "$ref": "OTA4="
+           },
+           "model": {
+            "$ref": "OTA3="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": false,
+           "left": 1005.0,
+           "top": 121,
+           "width": 1,
+           "height": 711,
+           "_id": "OTE0="
+          }
+         ],
+         "font": "Arial;13;0",
+         "parentStyle": false,
+         "left": 930,
+         "top": 40,
+         "width": 150,
+         "height": 792,
+         "_id": "OTA4=",
+         "nameCompartment": {
+          "$ref": "OTA5="
+         },
+         "linePart": {
+          "$ref": "OTE0="
+         }
+        },
+        {
+         "_type": "UMLFrameView",
+         "_parent": {
+          "$ref": "ODgy="
+         },
+         "model": {
+          "$ref": "ODgy="
+         },
+         "subViews": [
+          {
+           "_type": "LabelView",
+           "_parent": {
+            "$ref": "OTE1="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 45,
+           "top": 13,
+           "width": 143,
+           "height": 13,
+           "text": "Échanger des points",
+           "_id": "OTE2="
+          },
+          {
+           "_type": "LabelView",
+           "_parent": {
+            "$ref": "OTE1="
+           },
+           "font": "Arial;13;1",
+           "parentStyle": true,
+           "left": 26,
+           "top": 13,
+           "width": 13.7,
+           "height": 13,
+           "text": "sd",
+           "_id": "OTE3="
+          }
+         ],
+         "font": "Arial;13;0",
+         "parentStyle": false,
+         "left": 8,
+         "top": 8,
+         "width": 1105,
+         "height": 847,
+         "_id": "OTE1=",
+         "nameLabel": {
+          "$ref": "OTE2="
+         },
+         "frameTypeLabel": {
+          "$ref": "OTE3="
+         }
+        },
+        {
+         "_type": "UMLCombinedFragmentView",
+         "_parent": {
+          "$ref": "ODgy="
+         },
+         "model": {
+          "$ref": "OTE4="
+         },
+         "subViews": [
+          {
+           "_type": "LabelView",
+           "visible": false,
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 48,
+           "top": 400,
+           "height": 13,
+           "_id": "OTIy="
+          },
+          {
+           "_type": "LabelView",
+           "_parent": {
+            "$ref": "OTIx="
+           },
+           "font": "Arial;13;1",
+           "parentStyle": true,
+           "left": 53,
+           "top": 405,
+           "width": 18,
+           "height": 13,
+           "text": "alt",
+           "_id": "OTI4="
+          },
+          {
+           "_type": "UMLInteractionOperandCompartmentView",
+           "_parent": {
+            "$ref": "OTIx="
+           },
+           "model": {
+            "$ref": "OTE4="
+           },
+           "subViews": [
+            {
+             "_type": "UMLInteractionOperandView",
+             "_parent": {
+              "$ref": "OTIz="
+             },
+             "model": {
+              "$ref": "OTE5="
+             },
+             "subViews": [
+              {
+               "_type": "LabelView",
+               "_parent": {
+                "$ref": "OTI0="
+               },
+               "font": "Arial;13;0",
+               "parentStyle": true,
+               "left": 90,
+               "top": 428,
+               "width": 235.5,
+               "height": 13,
+               "text": "[Solde suffisant et stock disponible]",
+               "_id": "OTI1="
+              }
+             ],
+             "font": "Arial;13;0",
+             "parentStyle": true,
+             "left": 48,
+             "top": 423,
+             "width": 1054,
+             "height": 189,
+             "_id": "OTI0=",
+             "guardLabel": {
+              "$ref": "OTI1="
+             }
+            },
+            {
+             "_type": "UMLInteractionOperandView",
+             "_parent": {
+              "$ref": "OTIz="
+             },
+             "model": {
+              "$ref": "OTIw="
+             },
+             "subViews": [
+              {
+               "_type": "LabelView",
+               "_parent": {
+                "$ref": "OTI2="
+               },
+               "font": "Arial;13;0",
+               "parentStyle": true,
+               "left": 90,
+               "top": 617,
+               "width": 222.5,
+               "height": 13,
+               "text": "[Solde insuffisant ou stock épuisé]",
+               "_id": "OTI3="
+              }
+             ],
+             "font": "Arial;13;0",
+             "parentStyle": true,
+             "left": 48,
+             "top": 612,
+             "width": 1054,
+             "height": 102,
+             "_id": "OTI2=",
+             "guardLabel": {
+              "$ref": "OTI3="
+             }
+            }
+           ],
+           "font": "Arial;13;0",
+           "parentStyle": true,
+           "left": 48,
+           "top": 423,
+           "width": 1054,
+           "height": 291,
+           "_id": "OTIz="
+          }
+         ],
+         "font": "Arial;13;0",
+         "parentStyle": false,
+         "left": 48,
+         "top": 400,
+         "width": 1054,
+         "height": 314,
+         "_id": "OTIx=",
+         "nameLabel": {
+          "$ref": "OTIy="
+         },
+         "frameTypeLabel": {
+          "$ref": "OTI4="
+         },
+         "operandCompartment": {
+          "$ref": "OTIz="
+         }
+        },
+        {
+         "_type": "UMLSeqMessageView",
+         "_parent": {
+          "$ref": "ODgy="
+         },
+         "model": {
+          "$ref": "OTI5="
+         },
+         "subViews": [
+          {
+           "_type": "EdgeLabelView",
+           "_parent": {
+            "$ref": "OTMw="
+           },
+           "model": {
+            "$ref": "OTI5="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": false,
+           "left": 128.5,
+           "top": 142,
+           "height": 13,
+           "alpha": 0.0,
+           "distance": 12,
+           "hostEdge": {
+            "$ref": "OTMw="
+           },
+           "edgePosition": 1,
+           "_id": "OTMx=",
+           "text": "Choisit une récompense",
+           "width": 151.0
+          },
+          {
+           "_type": "EdgeLabelView",
+           "_parent": {
+            "$ref": "OTMw="
+           },
+           "model": {
+            "$ref": "OTI5="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": false,
+           "left": 128.5,
+           "top": 142,
+           "height": 13,
+           "alpha": 1.5707963267948966,
+           "distance": 12,
+           "hostEdge": {
+            "$ref": "OTMw="
+           },
+           "edgePosition": 1,
+           "_id": "OTMy=",
+           "visible": false
+          },
+          {
+           "_type": "EdgeLabelView",
+           "_parent": {
+            "$ref": "OTMw="
+           },
+           "model": {
+            "$ref": "OTI5="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": false,
+           "left": 128.5,
+           "top": 142,
+           "height": 13,
+           "alpha": -1.5707963267948966,
+           "distance": 12,
+           "hostEdge": {
+            "$ref": "OTMw="
+           },
+           "edgePosition": 1,
+           "_id": "OTMz=",
+           "visible": false
+          }
+         ],
+         "font": "Arial;13;0",
+         "parentStyle": false,
+         "head": {
+          "$ref": "ODky="
+         },
+         "tail": {
+          "$ref": "ODg0="
+         },
+         "points": "70:160;330:160",
+         "_id": "OTMw=",
+         "nameLabel": {
+          "$ref": "OTMx="
+         },
+         "stereotypeLabel": {
+          "$ref": "OTMy="
+         },
+         "propertyLabel": {
+          "$ref": "OTMz="
+         }
+        },
+        {
+         "_type": "UMLSeqMessageView",
+         "_parent": {
+          "$ref": "ODgy="
+         },
+         "model": {
+          "$ref": "OTM0="
+         },
+         "subViews": [
+          {
+           "_type": "EdgeLabelView",
+           "_parent": {
+            "$ref": "OTM1="
+           },
+           "model": {
+            "$ref": "OTM0="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": false,
+           "left": 369.5,
+           "top": 194,
+           "height": 13,
+           "alpha": 0.0,
+           "distance": 12,
+           "hostEdge": {
+            "$ref": "OTM1="
+           },
+           "edgePosition": 1,
+           "_id": "OTM2=",
+           "text": "POST /api/echanges (recompense_id)",
+           "width": 229.0
+          },
+          {
+           "_type": "EdgeLabelView",
+           "_parent": {
+            "$ref": "OTM1="
+           },
+           "model": {
+            "$ref": "OTM0="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": false,
+           "left": 369.5,
+           "top": 194,
+           "height": 13,
+           "alpha": 1.5707963267948966,
+           "distance": 12,
+           "hostEdge": {
+            "$ref": "OTM1="
+           },
+           "edgePosition": 1,
+           "_id": "OTM3=",
+           "visible": false
+          },
+          {
+           "_type": "EdgeLabelView",
+           "_parent": {
+            "$ref": "OTM1="
+           },
+           "model": {
+            "$ref": "OTM0="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": false,
+           "left": 369.5,
+           "top": 194,
+           "height": 13,
+           "alpha": -1.5707963267948966,
+           "distance": 12,
+           "hostEdge": {
+            "$ref": "OTM1="
+           },
+           "edgePosition": 1,
+           "_id": "OTM4=",
+           "visible": false
+          }
+         ],
+         "font": "Arial;13;0",
+         "parentStyle": false,
+         "head": {
+          "$ref": "OTAw="
+         },
+         "tail": {
+          "$ref": "ODky="
+         },
+         "points": "330:212;630:212",
+         "_id": "OTM1=",
+         "nameLabel": {
+          "$ref": "OTM2="
+         },
+         "stereotypeLabel": {
+          "$ref": "OTM3="
+         },
+         "propertyLabel": {
+          "$ref": "OTM4="
+         }
+        },
+        {
+         "_type": "UMLSeqMessageView",
+         "_parent": {
+          "$ref": "ODgy="
+         },
+         "model": {
+          "$ref": "OTM5="
+         },
+         "subViews": [
+          {
+           "_type": "EdgeLabelView",
+           "_parent": {
+            "$ref": "OTQw="
+           },
+           "model": {
+            "$ref": "OTM5="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": false,
+           "left": 695.5,
+           "top": 246,
+           "height": 13,
+           "alpha": 0.0,
+           "distance": 12,
+           "hostEdge": {
+            "$ref": "OTQw="
+           },
+           "edgePosition": 1,
+           "_id": "OTQx=",
+           "text": "SELECT carte et récompense",
+           "width": 177.0
+          },
+          {
+           "_type": "EdgeLabelView",
+           "_parent": {
+            "$ref": "OTQw="
+           },
+           "model": {
+            "$ref": "OTM5="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": false,
+           "left": 695.5,
+           "top": 246,
+           "height": 13,
+           "alpha": 1.5707963267948966,
+           "distance": 12,
+           "hostEdge": {
+            "$ref": "OTQw="
+           },
+           "edgePosition": 1,
+           "_id": "OTQy=",
+           "visible": false
+          },
+          {
+           "_type": "EdgeLabelView",
+           "_parent": {
+            "$ref": "OTQw="
+           },
+           "model": {
+            "$ref": "OTM5="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": false,
+           "left": 695.5,
+           "top": 246,
+           "height": 13,
+           "alpha": -1.5707963267948966,
+           "distance": 12,
+           "hostEdge": {
+            "$ref": "OTQw="
+           },
+           "edgePosition": 1,
+           "_id": "OTQz=",
+           "visible": false
+          }
+         ],
+         "font": "Arial;13;0",
+         "parentStyle": false,
+         "head": {
+          "$ref": "OTA4="
+         },
+         "tail": {
+          "$ref": "OTAw="
+         },
+         "points": "630:264;930:264",
+         "_id": "OTQw=",
+         "nameLabel": {
+          "$ref": "OTQx="
+         },
+         "stereotypeLabel": {
+          "$ref": "OTQy="
+         },
+         "propertyLabel": {
+          "$ref": "OTQz="
+         }
+        },
+        {
+         "_type": "UMLSeqMessageView",
+         "_parent": {
+          "$ref": "ODgy="
+         },
+         "model": {
+          "$ref": "OTQ0="
+         },
+         "subViews": [
+          {
+           "_type": "EdgeLabelView",
+           "_parent": {
+            "$ref": "OTQ1="
+           },
+           "model": {
+            "$ref": "OTQ0="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": false,
+           "left": 734.5,
+           "top": 298,
+           "height": 13,
+           "alpha": 3.141592653589793,
+           "distance": 12,
+           "hostEdge": {
+            "$ref": "OTQ1="
+           },
+           "edgePosition": 1,
+           "_id": "OTQ2=",
+           "text": "Solde et stock",
+           "width": 99.0
+          },
+          {
+           "_type": "EdgeLabelView",
+           "_parent": {
+            "$ref": "OTQ1="
+           },
+           "model": {
+            "$ref": "OTQ0="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": false,
+           "left": 734.5,
+           "top": 298,
+           "height": 13,
+           "alpha": 1.5707963267948966,
+           "distance": 12,
+           "hostEdge": {
+            "$ref": "OTQ1="
+           },
+           "edgePosition": 1,
+           "_id": "OTQ3=",
+           "visible": false
+          },
+          {
+           "_type": "EdgeLabelView",
+           "_parent": {
+            "$ref": "OTQ1="
+           },
+           "model": {
+            "$ref": "OTQ0="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": false,
+           "left": 734.5,
+           "top": 298,
+           "height": 13,
+           "alpha": -1.5707963267948966,
+           "distance": 12,
+           "hostEdge": {
+            "$ref": "OTQ1="
+           },
+           "edgePosition": 1,
+           "_id": "OTQ4=",
+           "visible": false
+          }
+         ],
+         "font": "Arial;13;0",
+         "parentStyle": false,
+         "head": {
+          "$ref": "OTAw="
+         },
+         "tail": {
+          "$ref": "OTA4="
+         },
+         "points": "930:316;630:316",
+         "_id": "OTQ1=",
+         "nameLabel": {
+          "$ref": "OTQ2="
+         },
+         "stereotypeLabel": {
+          "$ref": "OTQ3="
+         },
+         "propertyLabel": {
+          "$ref": "OTQ4="
+         }
+        },
+        {
+         "_type": "UMLSeqMessageView",
+         "_parent": {
+          "$ref": "ODgy="
+         },
+         "model": {
+          "$ref": "OTQ5="
+         },
+         "subViews": [
+          {
+           "_type": "EdgeLabelView",
+           "_parent": {
+            "$ref": "OTUw="
+           },
+           "model": {
+            "$ref": "OTQ5="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": false,
+           "left": 705,
+           "top": 380,
+           "height": 13,
+           "alpha": 0.0,
+           "distance": 12,
+           "hostEdge": {
+            "$ref": "OTUw="
+           },
+           "edgePosition": 1,
+           "_id": "OTUx=",
+           "text": "Vérifie le solde",
+           "width": 112.0
+          },
+          {
+           "_type": "EdgeLabelView",
+           "_parent": {
+            "$ref": "OTUw="
+           },
+           "model": {
+            "$ref": "OTQ5="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": false,
+           "left": 705,
+           "top": 380,
+           "height": 13,
+           "alpha": 1.5707963267948966,
+           "distance": 12,
+           "hostEdge": {
+            "$ref": "OTUw="
+           },
+           "edgePosition": 1,
+           "_id": "OTUy=",
+           "visible": false
+          },
+          {
+           "_type": "EdgeLabelView",
+           "_parent": {
+            "$ref": "OTUw="
+           },
+           "model": {
+            "$ref": "OTQ5="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": false,
+           "left": 705,
+           "top": 380,
+           "height": 13,
+           "alpha": -1.5707963267948966,
+           "distance": 12,
+           "hostEdge": {
+            "$ref": "OTUw="
+           },
+           "edgePosition": 1,
+           "_id": "OTUz=",
+           "visible": false
+          }
+         ],
+         "font": "Arial;13;0",
+         "parentStyle": false,
+         "head": {
+          "$ref": "OTAw="
+         },
+         "tail": {
+          "$ref": "OTAw="
+         },
+         "points": "630:368;700:368;700:398;630:398",
+         "_id": "OTUw=",
+         "nameLabel": {
+          "$ref": "OTUx="
+         },
+         "stereotypeLabel": {
+          "$ref": "OTUy="
+         },
+         "propertyLabel": {
+          "$ref": "OTUz="
+         }
+        },
+        {
+         "_type": "UMLSeqMessageView",
+         "_parent": {
+          "$ref": "ODgy="
+         },
+         "model": {
+          "$ref": "OTU0="
+         },
+         "subViews": [
+          {
+           "_type": "EdgeLabelView",
+           "_parent": {
+            "$ref": "OTU1="
+           },
+           "model": {
+            "$ref": "OTU0="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": false,
+           "left": 659.75,
+           "top": 402,
+           "height": 13,
+           "alpha": 0.0,
+           "distance": 12,
+           "hostEdge": {
+            "$ref": "OTU1="
+           },
+           "edgePosition": 1,
+           "_id": "OTU2=",
+           "text": "INSERT échange et mouvement de points",
+           "width": 248.5
+          },
+          {
+           "_type": "EdgeLabelView",
+           "_parent": {
+            "$ref": "OTU1="
+           },
+           "model": {
+            "$ref": "OTU0="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": false,
+           "left": 659.75,
+           "top": 402,
+           "height": 13,
+           "alpha": 1.5707963267948966,
+           "distance": 12,
+           "hostEdge": {
+            "$ref": "OTU1="
+           },
+           "edgePosition": 1,
+           "_id": "OTU3=",
+           "visible": false
+          },
+          {
+           "_type": "EdgeLabelView",
+           "_parent": {
+            "$ref": "OTU1="
+           },
+           "model": {
+            "$ref": "OTU0="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": false,
+           "left": 659.75,
+           "top": 402,
+           "height": 13,
+           "alpha": -1.5707963267948966,
+           "distance": 12,
+           "hostEdge": {
+            "$ref": "OTU1="
+           },
+           "edgePosition": 1,
+           "_id": "OTU4=",
+           "visible": false
+          }
+         ],
+         "font": "Arial;13;0",
+         "parentStyle": false,
+         "head": {
+          "$ref": "OTA4="
+         },
+         "tail": {
+          "$ref": "OTAw="
+         },
+         "points": "630:420;930:420",
+         "_id": "OTU1=",
+         "nameLabel": {
+          "$ref": "OTU2="
+         },
+         "stereotypeLabel": {
+          "$ref": "OTU3="
+         },
+         "propertyLabel": {
+          "$ref": "OTU4="
+         }
+        },
+        {
+         "_type": "UMLSeqMessageView",
+         "_parent": {
+          "$ref": "ODgy="
+         },
+         "model": {
+          "$ref": "OTU5="
+         },
+         "subViews": [
+          {
+           "_type": "EdgeLabelView",
+           "_parent": {
+            "$ref": "OTYw="
+           },
+           "model": {
+            "$ref": "OTU5="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": false,
+           "left": 672.75,
+           "top": 454,
+           "height": 13,
+           "alpha": 0.0,
+           "distance": 12,
+           "hostEdge": {
+            "$ref": "OTYw="
+           },
+           "edgePosition": 1,
+           "_id": "OTYx=",
+           "text": "UPDATE solde de la carte et stock",
+           "width": 222.5
+          },
+          {
+           "_type": "EdgeLabelView",
+           "_parent": {
+            "$ref": "OTYw="
+           },
+           "model": {
+            "$ref": "OTU5="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": false,
+           "left": 672.75,
+           "top": 454,
+           "height": 13,
+           "alpha": 1.5707963267948966,
+           "distance": 12,
+           "hostEdge": {
+            "$ref": "OTYw="
+           },
+           "edgePosition": 1,
+           "_id": "OTYy=",
+           "visible": false
+          },
+          {
+           "_type": "EdgeLabelView",
+           "_parent": {
+            "$ref": "OTYw="
+           },
+           "model": {
+            "$ref": "OTU5="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": false,
+           "left": 672.75,
+           "top": 454,
+           "height": 13,
+           "alpha": -1.5707963267948966,
+           "distance": 12,
+           "hostEdge": {
+            "$ref": "OTYw="
+           },
+           "edgePosition": 1,
+           "_id": "OTYz=",
+           "visible": false
+          }
+         ],
+         "font": "Arial;13;0",
+         "parentStyle": false,
+         "head": {
+          "$ref": "OTA4="
+         },
+         "tail": {
+          "$ref": "OTAw="
+         },
+         "points": "630:472;930:472",
+         "_id": "OTYw=",
+         "nameLabel": {
+          "$ref": "OTYx="
+         },
+         "stereotypeLabel": {
+          "$ref": "OTYy="
+         },
+         "propertyLabel": {
+          "$ref": "OTYz="
+         }
+        },
+        {
+         "_type": "UMLSeqMessageView",
+         "_parent": {
+          "$ref": "ODgy="
+         },
+         "model": {
+          "$ref": "OTY0="
+         },
+         "subViews": [
+          {
+           "_type": "EdgeLabelView",
+           "_parent": {
+            "$ref": "OTY1="
+           },
+           "model": {
+            "$ref": "OTY0="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": false,
+           "left": 392.25,
+           "top": 506,
+           "height": 13,
+           "alpha": 3.141592653589793,
+           "distance": 12,
+           "hostEdge": {
+            "$ref": "OTY1="
+           },
+           "edgePosition": 1,
+           "_id": "OTY2=",
+           "text": "201 Created (nouveau solde)",
+           "width": 183.5
+          },
+          {
+           "_type": "EdgeLabelView",
+           "_parent": {
+            "$ref": "OTY1="
+           },
+           "model": {
+            "$ref": "OTY0="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": false,
+           "left": 392.25,
+           "top": 506,
+           "height": 13,
+           "alpha": 1.5707963267948966,
+           "distance": 12,
+           "hostEdge": {
+            "$ref": "OTY1="
+           },
+           "edgePosition": 1,
+           "_id": "OTY3=",
+           "visible": false
+          },
+          {
+           "_type": "EdgeLabelView",
+           "_parent": {
+            "$ref": "OTY1="
+           },
+           "model": {
+            "$ref": "OTY0="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": false,
+           "left": 392.25,
+           "top": 506,
+           "height": 13,
+           "alpha": -1.5707963267948966,
+           "distance": 12,
+           "hostEdge": {
+            "$ref": "OTY1="
+           },
+           "edgePosition": 1,
+           "_id": "OTY4=",
+           "visible": false
+          }
+         ],
+         "font": "Arial;13;0",
+         "parentStyle": false,
+         "head": {
+          "$ref": "ODky="
+         },
+         "tail": {
+          "$ref": "OTAw="
+         },
+         "points": "630:524;330:524",
+         "_id": "OTY1=",
+         "nameLabel": {
+          "$ref": "OTY2="
+         },
+         "stereotypeLabel": {
+          "$ref": "OTY3="
+         },
+         "propertyLabel": {
+          "$ref": "OTY4="
+         }
+        },
+        {
+         "_type": "UMLSeqMessageView",
+         "_parent": {
+          "$ref": "ODgy="
+         },
+         "model": {
+          "$ref": "OTY5="
+         },
+         "subViews": [
+          {
+           "_type": "EdgeLabelView",
+           "_parent": {
+            "$ref": "OTcw="
+           },
+           "model": {
+            "$ref": "OTY5="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": false,
+           "left": 144.75,
+           "top": 558,
+           "height": 13,
+           "alpha": 3.141592653589793,
+           "distance": 12,
+           "hostEdge": {
+            "$ref": "OTcw="
+           },
+           "edgePosition": 1,
+           "_id": "OTcx=",
+           "text": "Affiche le succès",
+           "width": 118.5
+          },
+          {
+           "_type": "EdgeLabelView",
+           "_parent": {
+            "$ref": "OTcw="
+           },
+           "model": {
+            "$ref": "OTY5="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": false,
+           "left": 144.75,
+           "top": 558,
+           "height": 13,
+           "alpha": 1.5707963267948966,
+           "distance": 12,
+           "hostEdge": {
+            "$ref": "OTcw="
+           },
+           "edgePosition": 1,
+           "_id": "OTcy=",
+           "visible": false
+          },
+          {
+           "_type": "EdgeLabelView",
+           "_parent": {
+            "$ref": "OTcw="
+           },
+           "model": {
+            "$ref": "OTY5="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": false,
+           "left": 144.75,
+           "top": 558,
+           "height": 13,
+           "alpha": -1.5707963267948966,
+           "distance": 12,
+           "hostEdge": {
+            "$ref": "OTcw="
+           },
+           "edgePosition": 1,
+           "_id": "OTcz=",
+           "visible": false
+          }
+         ],
+         "font": "Arial;13;0",
+         "parentStyle": false,
+         "head": {
+          "$ref": "ODg0="
+         },
+         "tail": {
+          "$ref": "ODky="
+         },
+         "points": "330:576;70:576",
+         "_id": "OTcw=",
+         "nameLabel": {
+          "$ref": "OTcx="
+         },
+         "stereotypeLabel": {
+          "$ref": "OTcy="
+         },
+         "propertyLabel": {
+          "$ref": "OTcz="
+         }
+        },
+        {
+         "_type": "UMLSeqMessageView",
+         "_parent": {
+          "$ref": "ODgy="
+         },
+         "model": {
+          "$ref": "OTc0="
+         },
+         "subViews": [
+          {
+           "_type": "EdgeLabelView",
+           "_parent": {
+            "$ref": "OTc1="
+           },
+           "model": {
+            "$ref": "OTc0="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": false,
+           "left": 447.5,
+           "top": 610,
+           "height": 13,
+           "alpha": 3.141592653589793,
+           "distance": 12,
+           "hostEdge": {
+            "$ref": "OTc1="
+           },
+           "edgePosition": 1,
+           "_id": "OTc2=",
+           "text": "422 Erreur",
+           "width": 73.0
+          },
+          {
+           "_type": "EdgeLabelView",
+           "_parent": {
+            "$ref": "OTc1="
+           },
+           "model": {
+            "$ref": "OTc0="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": false,
+           "left": 447.5,
+           "top": 610,
+           "height": 13,
+           "alpha": 1.5707963267948966,
+           "distance": 12,
+           "hostEdge": {
+            "$ref": "OTc1="
+           },
+           "edgePosition": 1,
+           "_id": "OTc3=",
+           "visible": false
+          },
+          {
+           "_type": "EdgeLabelView",
+           "_parent": {
+            "$ref": "OTc1="
+           },
+           "model": {
+            "$ref": "OTc0="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": false,
+           "left": 447.5,
+           "top": 610,
+           "height": 13,
+           "alpha": -1.5707963267948966,
+           "distance": 12,
+           "hostEdge": {
+            "$ref": "OTc1="
+           },
+           "edgePosition": 1,
+           "_id": "OTc4=",
+           "visible": false
+          }
+         ],
+         "font": "Arial;13;0",
+         "parentStyle": false,
+         "head": {
+          "$ref": "ODky="
+         },
+         "tail": {
+          "$ref": "OTAw="
+         },
+         "points": "630:628;330:628",
+         "_id": "OTc1=",
+         "nameLabel": {
+          "$ref": "OTc2="
+         },
+         "stereotypeLabel": {
+          "$ref": "OTc3="
+         },
+         "propertyLabel": {
+          "$ref": "OTc4="
+         }
+        },
+        {
+         "_type": "UMLSeqMessageView",
+         "_parent": {
+          "$ref": "ODgy="
+         },
+         "model": {
+          "$ref": "OTc5="
+         },
+         "subViews": [
+          {
+           "_type": "EdgeLabelView",
+           "_parent": {
+            "$ref": "OTgw="
+           },
+           "model": {
+            "$ref": "OTc5="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": false,
+           "left": 112.25,
+           "top": 662,
+           "height": 13,
+           "alpha": 3.141592653589793,
+           "distance": 12,
+           "hostEdge": {
+            "$ref": "OTgw="
+           },
+           "edgePosition": 1,
+           "_id": "OTgx=",
+           "text": "Affiche le message d'erreur",
+           "width": 183.5
+          },
+          {
+           "_type": "EdgeLabelView",
+           "_parent": {
+            "$ref": "OTgw="
+           },
+           "model": {
+            "$ref": "OTc5="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": false,
+           "left": 112.25,
+           "top": 662,
+           "height": 13,
+           "alpha": 1.5707963267948966,
+           "distance": 12,
+           "hostEdge": {
+            "$ref": "OTgw="
+           },
+           "edgePosition": 1,
+           "_id": "OTgy=",
+           "visible": false
+          },
+          {
+           "_type": "EdgeLabelView",
+           "_parent": {
+            "$ref": "OTgw="
+           },
+           "model": {
+            "$ref": "OTc5="
+           },
+           "font": "Arial;13;0",
+           "parentStyle": false,
+           "left": 112.25,
+           "top": 662,
+           "height": 13,
+           "alpha": -1.5707963267948966,
+           "distance": 12,
+           "hostEdge": {
+            "$ref": "OTgw="
+           },
+           "edgePosition": 1,
+           "_id": "OTgz=",
+           "visible": false
+          }
+         ],
+         "font": "Arial;13;0",
+         "parentStyle": false,
+         "head": {
+          "$ref": "ODg0="
+         },
+         "tail": {
+          "$ref": "ODky="
+         },
+         "points": "330:680;70:680",
+         "_id": "OTgw=",
+         "nameLabel": {
+          "$ref": "OTgx="
+         },
+         "stereotypeLabel": {
+          "$ref": "OTgy="
+         },
+         "propertyLabel": {
+          "$ref": "OTgz="
+         }
+        }
+       ],
+       "_id": "ODgy="
+      },
+      {
+       "_type": "UMLLifeline",
+       "_parent": {
+        "$ref": "ODgx="
+       },
+       "name": "Client",
+       "isMultiInstance": false,
+       "_id": "ODgz="
+      },
+      {
+       "_type": "UMLLifeline",
+       "_parent": {
+        "$ref": "ODgx="
+       },
+       "name": "React",
+       "isMultiInstance": false,
+       "_id": "ODkx="
+      },
+      {
+       "_type": "UMLLifeline",
+       "_parent": {
+        "$ref": "ODgx="
+       },
+       "name": "API Laravel",
+       "isMultiInstance": false,
+       "_id": "ODk5="
+      },
+      {
+       "_type": "UMLLifeline",
+       "_parent": {
+        "$ref": "ODgx="
+       },
+       "name": "MySQL",
+       "isMultiInstance": false,
+       "_id": "OTA3="
+      },
+      {
+       "_type": "UMLCombinedFragment",
+       "_parent": {
+        "$ref": "ODgx="
+       },
+       "interactionOperator": "alt",
+       "operands": [
+        {
+         "_type": "UMLInteractionOperand",
+         "_parent": {
+          "$ref": "OTE4="
+         },
+         "name": "Operand1",
+         "guard": "Solde suffisant et stock disponible",
+         "_id": "OTE5="
+        },
+        {
+         "_type": "UMLInteractionOperand",
+         "_parent": {
+          "$ref": "OTE4="
+         },
+         "name": "Operand2",
+         "guard": "Solde insuffisant ou stock épuisé",
+         "_id": "OTIw="
+        }
+       ],
+       "_id": "OTE4="
+      },
+      {
+       "_type": "UMLMessage",
+       "_parent": {
+        "$ref": "ODgx="
+       },
+       "name": "Choisit une récompense",
+       "source": {
+        "$ref": "ODgz="
+       },
+       "target": {
+        "$ref": "ODkx="
+       },
+       "_id": "OTI5="
+      },
+      {
+       "_type": "UMLMessage",
+       "_parent": {
+        "$ref": "ODgx="
+       },
+       "name": "POST /api/echanges (recompense_id)",
+       "source": {
+        "$ref": "ODkx="
+       },
+       "target": {
+        "$ref": "ODk5="
+       },
+       "_id": "OTM0="
+      },
+      {
+       "_type": "UMLMessage",
+       "_parent": {
+        "$ref": "ODgx="
+       },
+       "name": "SELECT carte et récompense",
+       "source": {
+        "$ref": "ODk5="
+       },
+       "target": {
+        "$ref": "OTA3="
+       },
+       "_id": "OTM5="
+      },
+      {
+       "_type": "UMLMessage",
+       "_parent": {
+        "$ref": "ODgx="
+       },
+       "name": "Solde et stock",
+       "source": {
+        "$ref": "OTA3="
+       },
+       "target": {
+        "$ref": "ODk5="
+       },
+       "_id": "OTQ0=",
+       "messageSort": "reply"
+      },
+      {
+       "_type": "UMLMessage",
+       "_parent": {
+        "$ref": "ODgx="
+       },
+       "name": "Vérifie le solde",
+       "source": {
+        "$ref": "ODk5="
+       },
+       "target": {
+        "$ref": "ODk5="
+       },
+       "_id": "OTQ5="
+      },
+      {
+       "_type": "UMLMessage",
+       "_parent": {
+        "$ref": "ODgx="
+       },
+       "name": "INSERT échange et mouvement de points",
+       "source": {
+        "$ref": "ODk5="
+       },
+       "target": {
+        "$ref": "OTA3="
+       },
+       "_id": "OTU0="
+      },
+      {
+       "_type": "UMLMessage",
+       "_parent": {
+        "$ref": "ODgx="
+       },
+       "name": "UPDATE solde de la carte et stock",
+       "source": {
+        "$ref": "ODk5="
+       },
+       "target": {
+        "$ref": "OTA3="
+       },
+       "_id": "OTU5="
+      },
+      {
+       "_type": "UMLMessage",
+       "_parent": {
+        "$ref": "ODgx="
+       },
+       "name": "201 Created (nouveau solde)",
+       "source": {
+        "$ref": "ODk5="
+       },
+       "target": {
+        "$ref": "ODkx="
+       },
+       "_id": "OTY0=",
+       "messageSort": "reply"
+      },
+      {
+       "_type": "UMLMessage",
+       "_parent": {
+        "$ref": "ODgx="
+       },
+       "name": "Affiche le succès",
+       "source": {
+        "$ref": "ODkx="
+       },
+       "target": {
+        "$ref": "ODgz="
+       },
+       "_id": "OTY5=",
+       "messageSort": "reply"
+      },
+      {
+       "_type": "UMLMessage",
+       "_parent": {
+        "$ref": "ODgx="
+       },
+       "name": "422 Erreur",
+       "source": {
+        "$ref": "ODk5="
+       },
+       "target": {
+        "$ref": "ODkx="
+       },
+       "_id": "OTc0=",
+       "messageSort": "reply"
+      },
+      {
+       "_type": "UMLMessage",
+       "_parent": {
+        "$ref": "ODgx="
+       },
+       "name": "Affiche le message d'erreur",
+       "source": {
+        "$ref": "ODkx="
+       },
+       "target": {
+        "$ref": "ODgz="
+       },
+       "_id": "OTc5=",
+       "messageSort": "reply"
+      }
+     ],
+     "_id": "ODgx="
+    }
+   ],
+   "_id": "ODgw="
+  }
+ ],
+ "_id": "ODc5="
+}
