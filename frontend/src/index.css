@@ -347,6 +347,16 @@ h1, h2, h3, h4 {
   color: #4f46e5;
 }
 
+.niv-diamant {
+  background: #e0f7fa;
+  color: #0891b2;
+}
+
+.niv-master {
+  background: #ede9fe;
+  color: #6d28d9;
+}
+
 /* ---------- Buttons ---------- */
 .btn {
   display: inline-flex;

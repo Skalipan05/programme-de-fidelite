@@ -19,6 +19,7 @@ class DatabaseSeeder extends Seeder
             ClientSeeder::class,
             AchatSeeder::class,
             EchangeSeeder::class,
+            CouponSeeder::class,
         ]);
     }
 }

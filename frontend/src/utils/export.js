@@ -13,7 +13,6 @@ function niveauPour(solde, niveaux) {
 /** ------- export PDF du tableau de bord ------- */
 export function exportStatsPDF(data) {
   const doc = new jsPDF({ unit: 'pt', format: 'a4' });
-  const w = doc.internal.pageSize.getWidth();
 
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(18);

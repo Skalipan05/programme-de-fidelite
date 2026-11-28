@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useData } from '../context/DataContext';
+import { libelleCoupon } from '../data/mockData';
 
 export default function RecompensesClient() {
   const { user } = useAuth();
-  const { data, getCarteClient, addEchange } = useData();
+  const { data, getCarteClient, addEchange, acheterCoupon } = useData();
 
   const { carte } = getCarteClient(user.email);
   const [message, setMessage] = useState(null); // { ok, text }
@@ -23,6 +24,17 @@ export default function RecompensesClient() {
     setMessage(null);
     const res = addEchange({ carteId: carte.id, recompenseId });
     setMessage({ ok: res.ok, text: res.message });
+  };
+
+  const acheterCouponOffre = (offre) => {
+    setMessage(null);
+    const res = acheterCoupon({ offreId: offre.id, email: user.email });
+    setMessage({
+      ok: res.ok,
+      text: res.ok
+        ? `Coupon ${res.coupon.code} acheté ✓ — retrouvez-le dans « Mes coupons » et présentez-le au caissier.`
+        : res.message,
+    });
   };
 
   const recs = data.recompenses.filter((r) => r.actif);
@@ -78,6 +90,38 @@ export default function RecompensesClient() {
           })}
         </div>
       )}
+
+      <h3 className="card-title" style={{ marginTop: 18 }}>
+        Bons de réduction — à acheter avec vos points
+      </h3>
+      <p className="muted small-gap">
+        Achetez un bon ici, retrouvez-le dans « Mes coupons », puis présentez-le au caissier lors de votre prochain achat.
+      </p>
+      <div className="grid-recompenses">
+        {(data.offresCoupons || []).map((offre) => {
+          const possible = carte.soldePoints >= offre.coutPoints;
+          return (
+            <div key={offre.id} className={`rec-card ${possible ? '' : 'rec-card-disabled'}`}>
+              <div className="rec-head">
+                <h4>{libelleCoupon(offre)}</h4>
+                <span className="badge badge-cost">{offre.coutPoints} pts</span>
+              </div>
+              <p className="muted rec-desc">Bon de réduction valable {offre.dureeValiditeJours} jours</p>
+              <div className="rec-foot">
+                <span className="badge badge-green">Coupon</span>
+                <button
+                  className="btn btn-primary btn-sm"
+                  disabled={!possible}
+                  onClick={() => acheterCouponOffre(offre)}
+                  title={!possible ? 'Solde insuffisant' : ''}
+                >
+                  Acheter
+                </button>
+              </div>
+            </div>
+          );
+        })}
+      </div>
     </div>
   );
 }

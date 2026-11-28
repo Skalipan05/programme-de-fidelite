@@ -4,6 +4,7 @@ use App\Http\Controllers\AchatController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CarteController;
 use App\Http\Controllers\ClientController;
+use App\Http\Controllers\CouponController;
 use App\Http\Controllers\EchangeController;
 use App\Http\Controllers\NiveauController;
 use App\Http\Controllers\RecompenseController;
@@ -30,12 +31,15 @@ Route::middleware('auth:sanctum')->group(function () {
     // Données de référence consultables par tous les rôles connectés
     Route::get('/niveaux', [NiveauController::class, 'index']);
     Route::get('/recompenses', [RecompenseController::class, 'index']);
+    Route::get('/coupons/offres', [CouponController::class, 'offres']);
     Route::get('/achats', [AchatController::class, 'index']);
     Route::get('/echanges', [EchangeController::class, 'index']);
 
     // ------------------------- Espace client -------------------------
     Route::middleware('role:client')->group(function () {
         Route::get('/moi/donnees', [StatsController::class, 'mesDonnees']);
+        Route::get('/coupons/mes-coupons', [CouponController::class, 'mesCoupons']);
+        Route::post('/coupons/acheter', [CouponController::class, 'acheter']);
         Route::post('/echanges', [EchangeController::class, 'store']);
     });
 
@@ -44,6 +48,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/clients', [ClientController::class, 'index']);
         Route::get('/clients/{client}', [ClientController::class, 'show']);
         Route::get('/cartes', [CarteController::class, 'index']);
+        Route::get('/coupons', [CouponController::class, 'index']);
         Route::post('/achats', [AchatController::class, 'store']);
     });
 
@@ -66,5 +71,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::delete('/recompenses/{recompense}', [RecompenseController::class, 'destroy']);
 
         Route::get('/stats', [StatsController::class, 'index']);
+
+        Route::post('/coupons/offres', [CouponController::class, 'storeOffre']);
     });
 });

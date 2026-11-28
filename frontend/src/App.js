@@ -8,6 +8,7 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import ClientDashboard from './pages/ClientDashboard';
 import RecompensesClient from './pages/RecompensesClient';
+import CouponsClient from './pages/CouponsClient';
 import Historique from './pages/Historique';
 import Caisse from './pages/Caisse';
 import AdminDashboard from './pages/AdminDashboard';
@@ -47,6 +48,14 @@ export default function App() {
                 element={
                   <ProtectedRoute roles={['client']}>
                     <RecompensesClient />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="client/coupons"
+                element={
+                  <ProtectedRoute roles={['client']}>
+                    <CouponsClient />
                   </ProtectedRoute>
                 }
               />

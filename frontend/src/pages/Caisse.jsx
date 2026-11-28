@@ -2,14 +2,16 @@ import { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useData } from '../context/DataContext';
 import NiveauBadge from '../components/NiveauBadge';
+import { libelleCoupon, calculerRemise, couponDisponible } from '../data/mockData';
 
 export default function Caisse() {
   const { user } = useAuth();
-  const { data, addAchat } = useData();
+  const { data, addAchat, getCouponsCarte } = useData();
 
   const [recherche, setRecherche] = useState('');
   const [resultat, setResultat] = useState(null); // { client, carte } ou false si introuvable
   const [montant, setMontant] = useState('');
+  const [couponId, setCouponId] = useState('');
   const [msg, setMsg] = useState(null); // { ok, text }
 
   const rechercher = (e) => {
@@ -38,8 +40,10 @@ export default function Caisse() {
       carte,
       niveau: data.niveaux.filter((n) => n.seuilPoints <= carte.soldePoints).sort((a, b) => b.seuilPoints - a.seuilPoints)[0],
       achats: data.achats.filter((a) => a.carteId === carte.id).sort((a, b) => new Date(b.date) - new Date(a.date)),
+      coupons: getCouponsCarte(carte.id),
     });
     setMontant('');
+    setCouponId('');
   };
 
   const enregistrer = (e) => {
@@ -47,21 +51,61 @@ export default function Caisse() {
     if (!resultat || !resultat.carte) return;
     if (resultat.carte.statut !== 'active') return setMsg({ ok: false, text: 'Carte inactive — opération refusée.' });
 
-    const res = addAchat({ carteId: resultat.carte.id, montant, caissier: user.nom });
+    const res = addAchat({
+      carteId: resultat.carte.id,
+      montant,
+      caissier: user.nom,
+      couponId: couponId || null,
+    });
     if (!res.ok) return setMsg({ ok: false, text: res.message });
 
+    const detailCoupon = res.coupon
+      ? ` — coupon ${res.coupon.code} : -${res.remise} DH (${libelleCoupon(res.coupon)})`
+      : '';
     setMsg({
       ok: true,
-      text: `Achat enregistré ✓  +${res.points} points — nouveau solde : ${res.nouveauSolde} points (${res.niveau.nom} — bonus ${res.niveau.tauxBonus}%)`,
+      text: `Achat enregistré ✓  +${res.points} points — montant payé : ${res.montantFinal.toFixed(2)} DH${detailCoupon} — nouveau solde : ${res.nouveauSolde} points (${res.niveau.nom} — bonus ${res.niveau.tauxBonus}%)`,
     });
     // Actualise l'affichage du solde/niveau après l'achat
     setResultat((ancien) => ({
       ...ancien,
       carte: { ...ancien.carte, soldePoints: res.nouveauSolde },
       niveau: data.niveaux.filter((n) => n.seuilPoints <= res.nouveauSolde).sort((a, b) => b.seuilPoints - a.seuilPoints)[0],
+      coupons: (ancien.coupons || []).filter((c) => c.id !== res.coupon?.id),
     }));
     setMontant('');
+    setCouponId('');
   };
+
+  // تُحسب من البيانات الحية (وليست نسخة وقت البحث) : أي coupon يشتريه
+  // العميل في تبويب آخر يظهر فوراً عند الكاسير حتى دون إعادة البحث.
+  const couponsClient = resultat?.carte
+    ? (data.coupons || []).filter(
+        (c) => c.carteId === resultat.carte.id && couponDisponible(c)
+      )
+    : [];
+  // Regroupement par type / valeur / date d'expiration : une seule ligne avec quantité.
+  const groupesCoupons = Object.values(
+    couponsClient.reduce((acc, c) => {
+      const key = `${c.typeRemise}-${c.valeur}-${c.dateExpiration}`;
+      if (!acc[key]) acc[key] = { coupon: c, quantite: 0 };
+      acc[key].quantite += 1;
+      return acc;
+    }, {})
+  );
+  const couponChoisi = couponsClient.find((c) => c.id === Number(couponId));
+  const formatOptionCoupon = (c, quantite) => {
+    const reduction = c.typeRemise === 'pourcentage'
+      ? `- ${c.valeur}%`
+      : `- ${c.valeur} DH`;
+    const d = String(c.dateExpiration || '').split('-');
+    const date = d.length === 3 ? `${d[2]}/${d[1]}/${d[0].slice(2)}` : '';
+    return `coupon ${reduction} (quantité : ${quantite}) (expire le : ${date})`;
+  };
+  const remiseApercu = couponChoisi ? calculerRemise(couponChoisi, montant) : 0;
+  const apercu = remiseApercu > 0 && Number(montant) > 0
+    ? `Réduction ${libelleCoupon(couponChoisi)} : -${remiseApercu.toFixed(2)} DH — à payer : ${(Number(montant) - remiseApercu).toFixed(2)} DH`
+    : null;
 
   return (
     <div className="page">
@@ -149,11 +193,33 @@ export default function Caisse() {
                   required
                 />
               </div>
+              <div className="form-group">
+                <label htmlFor="coupon">Coupon du client (optionnel)</label>
+                <select
+                  id="coupon"
+                  className="input"
+                  value={couponId}
+                  onChange={(e) => setCouponId(e.target.value)}
+                >
+                  <option value="">Aucun coupon</option>
+                  {groupesCoupons.map((g) => (
+                    <option
+                      key={`${g.coupon.typeRemise}-${g.coupon.valeur}-${g.coupon.dateExpiration}`}
+                      value={g.coupon.id}
+                    >
+                      {formatOptionCoupon(g.coupon, g.quantite)}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              {apercu && <div className="alert alert-success">{apercu}</div>}
               <button className="btn btn-primary btn-block" type="submit" disabled={resultat.carte.statut !== 'active'}>
                 Enregistrer l'achat
               </button>
             </form>
-            <p className="muted small-gap">Règle : 10 DH = 1 point, majoré du bonus du niveau.</p>
+            <p className="muted small-gap">
+              Règle : 10 DH = 1 point, majoré du bonus du niveau. Les points sont calculés sur le montant après réduction.
+            </p>
           </div>
         </div>
       )}
@@ -166,6 +232,7 @@ export default function Caisse() {
               <tr>
                 <th>Date</th>
                 <th>Montant</th>
+                <th>Coupon</th>
                 <th>Points gagnés</th>
               </tr>
             </thead>
@@ -173,7 +240,8 @@ export default function Caisse() {
               {resultat.achats.slice(0, 5).map((a) => (
                 <tr key={a.id}>
                   <td>{new Date(a.date).toLocaleString('fr-FR', { dateStyle: 'medium', timeStyle: 'short' })}</td>
-                  <td>{Number(a.montant).toFixed(2)} DH</td>
+                  <td>{Number(a.montant).toFixed(2)} DH{a.remise > 0 ? ` (-${Number(a.remise).toFixed(2)} DH)` : ''}</td>
+                  <td>{a.couponId ? `Coupon #${a.couponId}` : '—'}</td>
                   <td className="points-in">+{a.pointsGagnes}</td>
                 </tr>
               ))}

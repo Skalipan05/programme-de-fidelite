@@ -27,7 +27,7 @@ routes/api.php           Routes de l'API
 
 ## Règles métier
 
-- 10 DH = 1 point de base, majoré du bonus du niveau (Bronze 0 %, Argent 5 %, Or 10 %, Platine 15 %).
+- 10 DH = 1 point de base, majoré du bonus du niveau (Bronze 0 %, Argent 5 %, Or 10 %, Platine 15 %, Diamant 20 %, Master 25 %).
 - Les niveaux sont recalculés après chaque achat ou échange.
 - Un achat ou un échange est exécuté dans une transaction (achat/échange + mouvement de points + solde + notification).
 - Un échange vérifie la récompense active, le solde suffisant et le stock disponible.

@@ -1,6 +1,6 @@
 # Programme de Fidélité
 
-Application web de gestion d'un programme de fidélité client : cumul de points lors des achats, progression dans quatre niveaux (Bronze, Argent, Or, Platine), échange de points contre des récompenses, tableau de bord et exports PDF/Excel.
+Application web de gestion d'un programme de fidélité client : cumul de points lors des achats, progression dans six niveaux (Bronze, Argent, Or, Platine, Diamant, Master), échange de points contre des récompenses et des coupons, tableau de bord et exports PDF/Excel.
 
 Projet du module **Programmation Web Dynamique — S5 IL** (Faculté des Sciences Agadir, Université Ibn Zohr) — **sujet n°31**.
 
@@ -78,8 +78,8 @@ npm start                # http://localhost:3000
 ## Règles de gestion
 
 1. Chaque tranche de **10 DH** dépensée rapporte **1 point** de base.
-2. Le bonus dépend du niveau : **Bronze 0 %**, **Argent 5 %**, **Or 10 %**, **Platine 15 %**.
-3. Les niveaux sont déterminés par le solde de points : **0**, **200**, **500** et **1000** points.
+2. Le bonus dépend du niveau : **Bronze 0 %**, **Argent 5 %**, **Or 10 %**, **Platine 15 %**, **Diamant 20 %**, **Master 25 %**.
+3. Les niveaux sont déterminés par le solde de points : **0**, **200**, **500**, **1000**, **2000** et **5000** points.
 4. Points gagnés = `arrondi(⌊montant / 10⌋ × (1 + bonus / 100))`.
 5. Un échange exige une récompense active, un solde suffisant et un stock positif.
 6. Un coupon s'utilise une seule fois et possède une date d'expiration.
@@ -126,7 +126,6 @@ Les sept diagrammes StarUML sont fournis dans `diagrammes-uml/` :
 
 ## Auteurs
 
-- **Hamza Didouch**
-- *[Nom du binôme]*
+- **HAMZA DIDOUCH** (projet réalisé individuellement, compte GitHub `Skalipan05`)
 
 Année universitaire **2026 – 2027**.

@@ -7,14 +7,14 @@ export const NIVEAUX = [
   { id: 2, nom: 'Argent', seuilPoints: 200, tauxBonus: 5 },
   { id: 3, nom: 'Or', seuilPoints: 500, tauxBonus: 10 },
   { id: 4, nom: 'Platine', seuilPoints: 1000, tauxBonus: 15 },
+  { id: 5, nom: 'Diamant', seuilPoints: 2000, tauxBonus: 20 },
+  { id: 6, nom: 'Master', seuilPoints: 5000, tauxBonus: 25 },
 ];
 
 export const RECOMPENSES = [
   { id: 1, nom: 'Café offert', description: 'Un café gratuit au comptoir', coutPoints: 50, stock: 20, actif: true },
-  { id: 2, nom: 'Réduction 10%', description: 'Sur le prochain achat', coutPoints: 100, stock: 15, actif: true },
-  { id: 3, nom: 'Repas offert', description: 'Formule midi complète', coutPoints: 250, stock: 8, actif: true },
-  { id: 4, nom: "Bon d'achat 50 DH", description: 'Valable sur tout le magasin', coutPoints: 400, stock: 5, actif: true },
-  { id: 5, nom: 'Sac surprise Platine', description: 'Offre exclusive membres Platine', coutPoints: 800, stock: 0, actif: true },
+  { id: 2, nom: 'Repas offert', description: 'Formule midi complète', coutPoints: 250, stock: 8, actif: true },
+  { id: 3, nom: 'Sac surprise Platine', description: 'Offre exclusive membres Platine', coutPoints: 800, stock: 0, actif: true },
 ];
 
 export const CLIENTS = [
@@ -41,6 +41,37 @@ export const ACHATS = [
 export const ECHANGES = [
   { id: 1, carteId: 2, recompenseId: 1, pointsUtilises: 50, statut: 'Reçu', date: '2026-11-01T18:50:00' },
 ];
+
+export const COUPONS = [
+  { id: 1, code: 'COUP-DEMO10', typeRemise: 'pourcentage', valeur: 10, coutPoints: 100, carteId: 1, dateExpiration: '2026-12-20', actif: true, utilise: false, dateAchat: '2026-11-20T10:00:00' },
+  { id: 2, code: 'COUP-DEMO50', typeRemise: 'montant_fixe', valeur: 50, coutPoints: 400, carteId: 1, dateExpiration: '2026-12-20', actif: true, utilise: false, dateAchat: '2026-11-22T15:30:00' },
+];
+
+export const OFFRES_COUPONS = [
+  { id: 1, code: 'OFFRE-5PCT', typeRemise: 'pourcentage', valeur: 5, coutPoints: 50, dureeValiditeJours: 30, actif: true },
+  { id: 2, code: 'OFFRE-10PCT', typeRemise: 'pourcentage', valeur: 10, coutPoints: 100, dureeValiditeJours: 30, actif: true },
+  { id: 3, code: 'OFFRE-50DH', typeRemise: 'montant_fixe', valeur: 50, coutPoints: 400, dureeValiditeJours: 30, actif: true },
+];
+
+/** Libellé court d'un coupon, identique à celui renvoyé par l'API Laravel. */
+export function libelleCoupon(coupon) {
+  return coupon.typeRemise === 'pourcentage' ? `-${coupon.valeur} %` : `-${coupon.valeur} DH`;
+}
+
+/** Montant de la remise appliquée à un achat. */
+export function calculerRemise(coupon, montant) {
+  if (!coupon) return 0;
+  const m = Number(montant) || 0;
+  if (coupon.typeRemise === 'pourcentage') return Math.round(m * coupon.valeur) / 100;
+  return Math.min(coupon.valeur, m);
+}
+
+/** Un coupon est utilisable s'il est actif, non utilisé et non expiré. */
+export function couponDisponible(coupon) {
+  if (!coupon || !coupon.actif || coupon.utilise) return false;
+  const auj = new Date().toISOString().slice(0, 10);
+  return !coupon.dateExpiration || coupon.dateExpiration >= auj;
+}
 
 export const UTILISATEURS = [
   { id: 1, nom: 'Admin Général', email: 'admin@fidelite.ma', motDePasse: 'admin123', role: 'admin' },

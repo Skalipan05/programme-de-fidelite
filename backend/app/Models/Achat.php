@@ -9,7 +9,10 @@ class Achat extends Model
     protected $fillable = [
         'carte_id',
         'caissier_id',
+        'coupon_id',
         'montant',
+        'montant_initial',
+        'remise',
         'points_gagnes',
         'date_achat',
     ];
@@ -18,9 +21,16 @@ class Achat extends Model
     {
         return [
             'montant' => 'float',
+            'montant_initial' => 'float',
+            'remise' => 'float',
             'points_gagnes' => 'integer',
             'date_achat' => 'datetime',
         ];
+    }
+
+    public function coupon()
+    {
+        return $this->belongsTo(Coupon::class);
     }
 
     public function carte()

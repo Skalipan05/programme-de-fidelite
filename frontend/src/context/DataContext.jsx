@@ -1,6 +1,8 @@
-import { createContext, useContext, useEffect, useState } from 'react';
-import { calculerPoints, niveauPour } from '../data/mockData';
-import { CLIENTS, CARTES, RECOMPENSES, NIVEAUX, ACHATS, ECHANGES } from '../data/mockData';
+import { createContext, useContext, useEffect, useRef, useState } from 'react';
+import { calculerPoints, niveauPour, calculerRemise, couponDisponible } from '../data/mockData';
+import {
+  CLIENTS, CARTES, RECOMPENSES, NIVEAUX, ACHATS, ECHANGES, COUPONS, OFFRES_COUPONS,
+} from '../data/mockData';
 
 // Base de données "mock" locale (localStorage) :
 // mêmes entités / relations que le modèle de données UML (CLIENTS, CARTES, NIVEAUX,
@@ -18,12 +20,24 @@ const seed = () => ({
   niveaux: NIVEAUX,
   achats: ACHATS,
   echanges: ECHANGES,
+  coupons: COUPONS,
+  offresCoupons: OFFRES_COUPONS,
 });
 
 function load() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) return JSON.parse(raw);
+    if (raw) {
+      const stored = JSON.parse(raw);
+      const base = seed();
+      // Fusion : les anciennes données sauvegardées n'ont pas encore de coupons.
+      return {
+        ...base,
+        ...stored,
+        coupons: stored.coupons ?? base.coupons,
+        offresCoupons: stored.offresCoupons ?? base.offresCoupons,
+      };
+    }
   } catch {
     /* ignore */
   }
@@ -32,10 +46,33 @@ function load() {
 
 export function DataProvider({ children }) {
   const [data, setData] = useState(load);
+  const skipPersist = useRef(false);
 
   useEffect(() => {
+    if (skipPersist.current) {
+      skipPersist.current = false;
+      return;
+    }
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
   }, [data]);
+
+  // Synchronisation entre onglets : un coupon acheté par le client
+  // apparaît immédiatement chez le caissier sans recharger la page.
+  useEffect(() => {
+    const sync = (event) => {
+      if (event.key !== STORAGE_KEY || !event.newValue) return;
+      try {
+        const incoming = JSON.parse(event.newValue);
+        const base = seed();
+        skipPersist.current = true;
+        setData({ ...base, ...incoming });
+      } catch {
+        /* ignore */
+      }
+    };
+    window.addEventListener('storage', sync);
+    return () => window.removeEventListener('storage', sync);
+  }, []);
 
   const nextId = (arr) => arr.reduce((m, o) => Math.max(m, o.id), 0) + 1;
 
@@ -48,6 +85,8 @@ export function DataProvider({ children }) {
     const carte = client ? data.cartes.find((x) => x.clientId === client.id) : null;
     return { client, carte };
   };
+  const getCouponsCarte = (carteId) =>
+    (data.coupons || []).filter((c) => c.carteId === carteId && couponDisponible(c));
 
   // ---------- Clients (CRUD) ----------
   const addClient = ({ nom, email, telephone }) => {
@@ -153,21 +192,80 @@ export function DataProvider({ children }) {
   const deleteNiveau = (id) =>
     setData((d) => ({ ...d, niveaux: d.niveaux.filter((n) => n.id !== id) }));
 
+  // ---------- Coupons (achetés avec des points) ----------
+  const acheterCoupon = ({ offreId, email }) => {
+    const { carte } = getCarteClient(email);
+    if (!carte) return { ok: false, message: 'Aucune carte de fidélité associée à ce compte.' };
+
+    const offre = (data.offresCoupons || []).find((o) => o.id === Number(offreId) && o.actif);
+    if (!offre) return { ok: false, message: 'Offre introuvable ou désactivée.' };
+
+    if (carte.soldePoints < offre.coutPoints) {
+      return {
+        ok: false,
+        message: `Solde insuffisant (il vous manque ${offre.coutPoints - carte.soldePoints} points).`,
+      };
+    }
+
+    const expiration = new Date(Date.now() + offre.dureeValiditeJours * 86400000)
+      .toISOString()
+      .slice(0, 10);
+    const coupon = {
+      // ID فريد حتى مع عدة مشتريات متتالية في نفس اللحظة
+      id: Date.now() + Math.floor(Math.random() * 10000),
+      code: `COUP-${Math.random().toString(36).slice(2, 8).toUpperCase()}`,
+      typeRemise: offre.typeRemise,
+      valeur: offre.valeur,
+      coutPoints: offre.coutPoints,
+      carteId: carte.id,
+      dateExpiration: expiration,
+      actif: true,
+      utilise: false,
+      dateAchat: new Date().toISOString(),
+    };
+    const nouveauSolde = carte.soldePoints - offre.coutPoints;
+
+    setData((d) => ({
+      ...d,
+      coupons: [...d.coupons, coupon],
+      cartes: d.cartes.map((c) =>
+        c.id === carte.id ? { ...c, soldePoints: nouveauSolde } : c
+      ),
+    }));
+
+    return { ok: true, coupon, nouveauSolde };
+  };
+
   // ---------- Opérations métier (same as sequence diagrams) ----------
 
-  /** Diagramme de séquence : "enregistrer un achat" */
-  const addAchat = ({ carteId, montant, caissier = 'Caissier' }) => {
+  /** Diagramme de séquence : "enregistrer un achat" (avec coupon optionnel) */
+  const addAchat = ({ carteId, montant, caissier = 'Caissier', couponId = null }) => {
     const carte = data.cartes.find((c) => c.id === carteId && c.statut === 'active');
     if (!carte) return { ok: false, message: 'Carte introuvable ou inactive.' };
     const m = parseFloat(montant);
     if (!m || m <= 0) return { ok: false, message: 'Veuillez saisir un montant valide.' };
 
+    let coupon = null;
+    if (couponId) {
+      coupon = data.coupons.find(
+        (c) => c.id === Number(couponId) && c.carteId === carteId && couponDisponible(c)
+      );
+      if (!coupon) return { ok: false, message: 'Coupon invalide, déjà utilisé ou expiré.' };
+    }
+
+    const remise = calculerRemise(coupon, m);
+    const montantFinal = Math.round((m - remise) * 100) / 100;
     const niveau = getNiveau(carte.soldePoints);
-    const points = calculerPoints(m, niveau.tauxBonus);
+    const points = calculerPoints(montantFinal, niveau.tauxBonus);
+    if (points <= 0) return { ok: false, message: 'Montant trop faible après remise (10 DH minimum).' };
+
     const achat = {
       id: nextId(data.achats),
       carteId,
-      montant: m,
+      montant: montantFinal,
+      montantInitial: m,
+      remise,
+      couponId: coupon?.id || null,
       pointsGagnes: points,
       caissier,
       date: new Date().toISOString(),
@@ -178,9 +276,22 @@ export function DataProvider({ children }) {
       ...d,
       achats: [...d.achats, achat],
       cartes: d.cartes.map((c) => (c.id === carteId ? { ...c, soldePoints: nouveauSolde } : c)),
+      coupons: coupon
+        ? d.coupons.map((c) => (c.id === coupon.id ? { ...c, utilise: true } : c))
+        : d.coupons,
     }));
 
-    return { ok: true, points, ancienSolde: carte.soldePoints, nouveauSolde, niveau: getNiveau(nouveauSolde) };
+    return {
+      ok: true,
+      points,
+      ancienSolde: carte.soldePoints,
+      nouveauSolde,
+      niveau: getNiveau(nouveauSolde),
+      remise,
+      montantInitial: m,
+      montantFinal,
+      coupon,
+    };
   };
 
   /** Diagramme de séquence : "échanger des points" (alt : solde/stock or 422) */
@@ -222,6 +333,8 @@ export function DataProvider({ children }) {
     getRecompense,
     getNiveau,
     getCarteClient,
+    getCouponsCarte,
+    acheterCoupon,
     addClient,
     updateClient,
     deleteClient,

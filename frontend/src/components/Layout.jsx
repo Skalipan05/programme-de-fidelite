@@ -5,6 +5,7 @@ const LINKS = {
   client: [
     { to: '/client', label: 'Tableau de bord' },
     { to: '/client/recompenses', label: 'Récompenses' },
+    { to: '/client/coupons', label: 'Mes coupons' },
     { to: '/client/historique', label: 'Historique' },
   ],
   caissier: [{ to: '/caisse', label: 'Enregistrer un achat' }],

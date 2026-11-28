@@ -14,6 +14,8 @@ class NiveauSeeder extends Seeder
             ['nom' => 'Argent', 'seuil_points' => 200, 'taux_bonus' => 5],
             ['nom' => 'Or', 'seuil_points' => 500, 'taux_bonus' => 10],
             ['nom' => 'Platine', 'seuil_points' => 1000, 'taux_bonus' => 15],
+            ['nom' => 'Diamant', 'seuil_points' => 2000, 'taux_bonus' => 20],
+            ['nom' => 'Master', 'seuil_points' => 5000, 'taux_bonus' => 25],
         ];
 
         foreach ($niveaux as $niveau) {
