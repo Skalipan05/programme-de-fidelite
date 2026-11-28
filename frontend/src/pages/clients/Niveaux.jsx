@@ -12,7 +12,7 @@ export default function Niveaux() {
 
   const set = (c) => (e) => setForm({ ...form, [c]: e.target.value });
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
     setMsg(null);
     if (!form.nom.trim()) return setMsg({ ok: false, text: 'Le nom du niveau est obligatoire.' });
@@ -28,10 +28,12 @@ export default function Niveaux() {
     if (doublon) return setMsg({ ok: false, text: 'Un niveau portant ce nom existe déjà.' });
 
     if (editId) {
-      updateNiveau(editId, patch);
+      const res = await updateNiveau(editId, patch);
+      if (!res.ok) return setMsg({ ok: false, text: res.message });
       setMsg({ ok: true, text: 'Niveau modifié ✓' });
     } else {
-      addNiveau(patch);
+      const res = await addNiveau(patch);
+      if (!res.ok) return setMsg({ ok: false, text: res.message });
       setMsg({ ok: true, text: 'Niveau ajouté ✓' });
     }
     setForm(VIDE);
@@ -44,9 +46,10 @@ export default function Niveaux() {
     setMsg(null);
   };
 
-  const supprimer = (n) => {
+  const supprimer = async (n) => {
     if (window.confirm(`Supprimer le niveau « ${n.nom} » ?`)) {
-      deleteNiveau(n.id);
+      const res = await deleteNiveau(n.id);
+      if (!res.ok) return setMsg({ ok: false, text: res.message });
       if (editId === n.id) {
         setEditId(null);
         setForm(VIDE);

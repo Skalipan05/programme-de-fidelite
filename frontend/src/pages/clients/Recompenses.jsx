@@ -12,7 +12,7 @@ export default function Recompenses() {
 
   const set = (c) => (e) => setForm({ ...form, [c]: e.target.value });
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
     setMsg(null);
     if (!form.nom.trim()) return setMsg({ ok: false, text: 'Le nom est obligatoire.' });
@@ -26,10 +26,12 @@ export default function Recompenses() {
     };
 
     if (editId) {
-      updateRecompense(editId, patch);
+      const res = await updateRecompense(editId, patch);
+      if (!res.ok) return setMsg({ ok: false, text: res.message });
       setMsg({ ok: true, text: 'Récompense modifiée ✓' });
     } else {
-      addRecompense(patch);
+      const res = await addRecompense(patch);
+      if (!res.ok) return setMsg({ ok: false, text: res.message });
       setMsg({ ok: true, text: 'Récompense créée ✓' });
     }
     setForm(VIDE);
@@ -42,11 +44,15 @@ export default function Recompenses() {
     setMsg(null);
   };
 
-  const basculer = (r) => updateRecompense(r.id, { actif: !r.actif });
+  const basculer = async (r) => {
+    const res = await updateRecompense(r.id, { actif: !r.actif });
+    if (!res.ok) setMsg({ ok: false, text: res.message });
+  };
 
-  const supprimer = (r) => {
+  const supprimer = async (r) => {
     if (window.confirm(`Supprimer la récompense « ${r.nom} » ?`)) {
-      deleteRecompense(r.id);
+      const res = await deleteRecompense(r.id);
+      if (!res.ok) return setMsg({ ok: false, text: res.message });
       if (editId === r.id) {
         setEditId(null);
         setForm(VIDE);

@@ -17,12 +17,13 @@ export default function Cartes() {
   // (après une suppression par exemple) — sinon il est masqué.
   const afficherForm = editId || clientsSansCarte.length > 0;
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
     setMsg(null);
 
     if (editId) {
-      updateCarte(editId, { soldePoints: Number(form.soldePoints) || 0 });
+      const res = await updateCarte(editId, { soldePoints: Number(form.soldePoints) || 0 });
+      if (!res.ok) return setMsg({ ok: false, text: res.message });
       setMsg({ ok: true, text: 'Carte modifiée ✓' });
     } else {
       if (!form.clientId) {
@@ -31,8 +32,9 @@ export default function Cartes() {
           text: 'Veuillez sélectionner un client sans carte (ou créez un nouveau client).',
         });
       }
-      const carte = addCarte({ clientId: Number(form.clientId), soldePoints: form.soldePoints });
-      setMsg({ ok: true, text: `Carte ${carte.numero} créée ✓` });
+      const res = await addCarte({ clientId: Number(form.clientId), soldePoints: form.soldePoints });
+      if (!res.ok) return setMsg({ ok: false, text: res.message });
+      setMsg({ ok: true, text: `Carte ${res.carte?.numero} créée ✓` });
     }
     setForm(VIDE);
     setEditId(null);
@@ -44,9 +46,10 @@ export default function Cartes() {
     setMsg(null);
   };
 
-  const supprimer = (carte) => {
+  const supprimer = async (carte) => {
     if (window.confirm(`Supprimer la carte ${carte.numero} et son historique ?`)) {
-      deleteCarte(carte.id);
+      const res = await deleteCarte(carte.id);
+      if (!res.ok) return setMsg({ ok: false, text: res.message });
       if (editId === carte.id) {
         setEditId(null);
         setForm(VIDE);

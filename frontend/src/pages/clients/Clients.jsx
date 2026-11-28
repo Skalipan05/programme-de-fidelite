@@ -13,7 +13,7 @@ export default function Clients() {
 
   const set = (c) => (e) => setForm({ ...form, [c]: e.target.value });
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
     if (!form.nom.trim() || !form.email.trim()) return setMsg({ ok: false, text: 'Nom et email obligatoires.' });
 
@@ -23,11 +23,13 @@ export default function Clients() {
     if (emailExist) return setMsg({ ok: false, text: 'Cet email est déjà utilisé par un autre client.' });
 
     if (editId) {
-      updateClient(editId, { nom: form.nom, email: form.email, telephone: form.telephone });
+      const res = await updateClient(editId, { nom: form.nom, email: form.email, telephone: form.telephone });
+      if (!res.ok) return setMsg({ ok: false, text: res.message });
       setMsg({ ok: true, text: 'Client modifié ✓' });
     } else {
-      const carte = addClient(form);
-      setMsg({ ok: true, text: `Client ajouté ✓ (carte ${carte.numero} créée)` });
+      const res = await addClient(form);
+      if (!res.ok) return setMsg({ ok: false, text: res.message });
+      setMsg({ ok: true, text: `Client ajouté ✓ (carte ${res.carte?.numero} créée)` });
     }
     setForm(VIDE);
     setEditId(null);
@@ -39,9 +41,10 @@ export default function Clients() {
     setMsg(null);
   };
 
-  const supprimer = (c) => {
+  const supprimer = async (c) => {
     if (window.confirm(`Supprimer ${c.nom} et sa carte de fidélité ?`)) {
-      deleteClient(c.id);
+      const res = await deleteClient(c.id);
+      if (!res.ok) return setMsg({ ok: false, text: res.message });
       if (editId === c.id) {
         setEditId(null);
         setForm(VIDE);

@@ -16,10 +16,10 @@ export default function Login() {
   const [motDePasse, setMotDePasse] = useState('');
   const [erreur, setErreur] = useState('');
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
     setErreur('');
-    const res = login(email, motDePasse);
+    const res = await login(email, motDePasse);
     if (!res.ok) setErreur(res.message);
     else navigate(homePath(res.user.role), { replace: true });
   };

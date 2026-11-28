@@ -49,8 +49,8 @@ export default function Layout() {
           <span className="role-chip">{ROLE_LABEL[user?.role]}</span>
           <button
             className="btn btn-outline btn-sm"
-            onClick={() => {
-              logout();
+            onClick={async () => {
+              await logout();
               navigate('/login');
             }}
           >

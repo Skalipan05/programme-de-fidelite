@@ -1,11 +1,9 @@
 import { useState } from 'react';
-import { useAuth } from '../context/AuthContext';
 import { useData } from '../context/DataContext';
 import NiveauBadge from '../components/NiveauBadge';
 import { libelleCoupon, calculerRemise, couponDisponible } from '../data/mockData';
 
 export default function Caisse() {
-  const { user } = useAuth();
   const { data, addAchat, getCouponsCarte } = useData();
 
   const [recherche, setRecherche] = useState('');
@@ -46,21 +44,21 @@ export default function Caisse() {
     setCouponId('');
   };
 
-  const enregistrer = (e) => {
+  const enregistrer = async (e) => {
     e.preventDefault();
     if (!resultat || !resultat.carte) return;
     if (resultat.carte.statut !== 'active') return setMsg({ ok: false, text: 'Carte inactive — opération refusée.' });
 
-    const res = addAchat({
+    const res = await addAchat({
       carteId: resultat.carte.id,
       montant,
-      caissier: user.nom,
       couponId: couponId || null,
     });
     if (!res.ok) return setMsg({ ok: false, text: res.message });
 
+    const libelle = res.coupon?.libelle || libelleCoupon(res.coupon || {});
     const detailCoupon = res.coupon
-      ? ` — coupon ${res.coupon.code} : -${res.remise} DH (${libelleCoupon(res.coupon)})`
+      ? ` — coupon ${res.coupon.code} : -${res.remise} DH (${libelle})`
       : '';
     setMsg({
       ok: true,
@@ -72,6 +70,15 @@ export default function Caisse() {
       carte: { ...ancien.carte, soldePoints: res.nouveauSolde },
       niveau: data.niveaux.filter((n) => n.seuilPoints <= res.nouveauSolde).sort((a, b) => b.seuilPoints - a.seuilPoints)[0],
       coupons: (ancien.coupons || []).filter((c) => c.id !== res.coupon?.id),
+      achats: [{
+        id: res.achat?.id || Date.now(),
+        carteId: resultat.carte.id,
+        montant: res.montantFinal,
+        remise: res.remise,
+        couponId: res.coupon?.id || null,
+        pointsGagnes: res.points,
+        date: new Date().toISOString(),
+      }, ...(ancien.achats || [])],
     }));
     setMontant('');
     setCouponId('');

@@ -1,11 +1,9 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { useData } from '../context/DataContext';
 
 export default function Register() {
   const { register } = useAuth();
-  const { addClient } = useData();
   const navigate = useNavigate();
 
   const [form, setForm] = useState({ nom: '', email: '', telephone: '', motDePasse: '', confirmation: '' });
@@ -13,17 +11,21 @@ export default function Register() {
 
   const set = (champ) => (e) => setForm({ ...form, [champ]: e.target.value });
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
     setErreur('');
     if (form.motDePasse.length < 6) return setErreur('Le mot de passe doit contenir au moins 6 caractères.');
     if (form.motDePasse !== form.confirmation) return setErreur('Les deux mots de passe ne correspondent pas.');
 
-    const res = register({ nom: form.nom, email: form.email, motDePasse: form.motDePasse });
+    // L'API crée le compte, le profil client et la carte en une seule transaction.
+    const res = await register({
+      nom: form.nom,
+      email: form.email,
+      motDePasse: form.motDePasse,
+      telephone: form.telephone,
+    });
     if (!res.ok) return setErreur(res.message);
 
-    // Création du client + de sa carte de fidélité (solde initial : 0)
-    addClient({ nom: form.nom, email: form.email, telephone: form.telephone });
     navigate('/client', { replace: true });
   };
 

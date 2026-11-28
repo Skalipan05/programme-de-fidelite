@@ -20,15 +20,15 @@ export default function RecompensesClient() {
     );
   }
 
-  const echanger = (recompenseId) => {
+  const echanger = async (recompenseId) => {
     setMessage(null);
-    const res = addEchange({ carteId: carte.id, recompenseId });
+    const res = await addEchange({ carteId: carte.id, recompenseId });
     setMessage({ ok: res.ok, text: res.message });
   };
 
-  const acheterCouponOffre = (offre) => {
+  const acheterCouponOffre = async (offre) => {
     setMessage(null);
-    const res = acheterCoupon({ offreId: offre.id, email: user.email });
+    const res = await acheterCoupon({ offreId: offre.id });
     setMessage({
       ok: res.ok,
       text: res.ok

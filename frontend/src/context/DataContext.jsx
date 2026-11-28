@@ -1,354 +1,288 @@
-import { createContext, useContext, useEffect, useRef, useState } from 'react';
-import { calculerPoints, niveauPour, calculerRemise, couponDisponible } from '../data/mockData';
-import {
-  CLIENTS, CARTES, RECOMPENSES, NIVEAUX, ACHATS, ECHANGES, COUPONS, OFFRES_COUPONS,
-} from '../data/mockData';
+import { createContext, useContext, useEffect, useState } from 'react';
+import api from '../utils/api';
+import { useAuth } from './AuthContext';
+import { NIVEAUX, niveauPour, couponDisponible } from '../data/mockData';
 
-// Base de données "mock" locale (localStorage) :
-// mêmes entités / relations que le modèle de données UML (CLIENTS, CARTES, NIVEAUX,
-// RECOMPENSES, ACHATS, ECHANGES, RECOMPENSES…). Sera remplacée par les requêtes API
-// de Laravel (fetch vers /api/…) à l'étape backend.
-
+// Données chargées depuis l'API Laravel. Les noms camelCase restent identiques
+// à ceux utilisés par les pages React.
 const DataContext = createContext(null);
 
-const STORAGE_KEY = 'pf_data_v2';
+const EMPTY = {
+  clients: [], cartes: [], recompenses: [], niveaux: [],
+  achats: [], echanges: [], coupons: [], offresCoupons: [],
+};
 
-const seed = () => ({
-  clients: CLIENTS,
-  cartes: CARTES,
-  recompenses: RECOMPENSES,
-  niveaux: NIVEAUX,
-  achats: ACHATS,
-  echanges: ECHANGES,
-  coupons: COUPONS,
-  offresCoupons: OFFRES_COUPONS,
+const str = (v) => (v == null ? '' : String(v).slice(0, 10));
+
+const mapNiveau = (n) => n ? ({
+  id: n.id,
+  nom: n.nom,
+  seuilPoints: Number(n.seuil_points ?? n.seuilPoints ?? 0),
+  tauxBonus: Number(n.taux_bonus ?? n.tauxBonus ?? 0),
+}) : null;
+
+const mapCarte = (c) => c ? ({
+  id: c.id,
+  clientId: c.client_id ?? c.clientId,
+  numero: c.numero,
+  soldePoints: Number(c.solde_points ?? c.soldePoints ?? 0),
+  statut: c.statut,
+  dateCreation: str(c.date_creation ?? c.dateCreation),
+  niveau: mapNiveau(c.niveau),
+}) : null;
+
+const mapClient = (c) => ({
+  id: c.id,
+  nom: c.nom,
+  email: c.email,
+  telephone: c.telephone || '',
+  dateInscription: str(c.date_inscription),
+  carte: mapCarte(c.carte),
 });
 
-function load() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) {
-      const stored = JSON.parse(raw);
-      const base = seed();
-      // Fusion : les anciennes données sauvegardées n'ont pas encore de coupons.
-      return {
-        ...base,
-        ...stored,
-        coupons: stored.coupons ?? base.coupons,
-        offresCoupons: stored.offresCoupons ?? base.offresCoupons,
-      };
-    }
-  } catch {
-    /* ignore */
-  }
-  return seed();
-}
+const mapRecompense = (r) => ({
+  id: r.id,
+  nom: r.nom,
+  description: r.description || '',
+  coutPoints: Number(r.cout_points ?? r.coutPoints ?? 0),
+  stock: Number(r.stock ?? 0),
+  actif: Boolean(r.actif),
+});
+
+const mapAchat = (a) => ({
+  id: a.id,
+  carteId: a.carte_id ?? a.carteId,
+  montant: Number(a.montant ?? 0),
+  pointsGagnes: Number(a.points_gagnes ?? a.pointsGagnes ?? 0),
+  date: a.date_achat ?? a.date,
+  caissier: a.caissier || 'Caissier',
+  remise: Number(a.remise ?? 0),
+  couponId: a.coupon?.id ?? a.coupon_id ?? null,
+});
+
+const mapEchange = (e) => ({
+  id: e.id,
+  carteId: e.carte_id ?? e.carteId,
+  recompenseId: e.recompense_id ?? e.recompenseId,
+  pointsUtilises: Number(e.points_utilises ?? e.pointsUtilises ?? 0),
+  date: e.date_echange ?? e.date,
+  statut: e.statut || 'Reçu',
+});
+
+const mapCoupon = (c) => ({
+  id: c.id,
+  code: c.code,
+  typeRemise: c.type_remise ?? c.typeRemise,
+  valeur: Number(c.valeur ?? 0),
+  coutPoints: Number(c.cout_points ?? c.coutPoints ?? 0),
+  carteId: c.carte_id ?? c.carteId ?? null,
+  dateExpiration: str(c.date_expiration ?? c.dateExpiration),
+  actif: Boolean(c.actif),
+  utilise: Boolean(c.utilise),
+  disponible: Boolean(c.disponible),
+  libelle: c.libelle,
+  dureeValiditeJours: Number(c.duree_validite_jours ?? 30),
+});
 
 export function DataProvider({ children }) {
-  const [data, setData] = useState(load);
-  const skipPersist = useRef(false);
+  const { user } = useAuth();
+  const [data, setData] = useState(EMPTY);
 
-  useEffect(() => {
-    if (skipPersist.current) {
-      skipPersist.current = false;
+  const loadData = async () => {
+    if (!user) {
+      setData(EMPTY);
       return;
     }
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-  }, [data]);
 
-  // Synchronisation entre onglets : un coupon acheté par le client
-  // apparaît immédiatement chez le caissier sans recharger la page.
+    const non = Promise.resolve({ ok: false });
+    const demandes = [
+      user.role === 'client' ? non : api('/clients'),
+      user.role === 'client' ? non : api('/cartes'),
+      api('/recompenses'), api('/niveaux'),
+      user.role === 'client' ? non : api('/achats'),
+      user.role === 'client' ? non : api('/echanges'),
+      api('/coupons/offres'),
+      user.role === 'client' ? api('/coupons/mes-coupons') : api('/coupons'),
+    ];
+
+    const [clients, cartes, recs, niv, achats, echanges, offres, coupons] = await Promise.all(demandes);
+    const mesDonnees = user.role === 'client' ? await api('/moi/donnees') : null;
+    const moi = mesDonnees?.ok ? mesDonnees.data.data : null;
+
+    // Un client n'a pas accès à /clients : on reconstruit son profil
+    // depuis /moi/donnees (solde et date d'inscription à jour).
+    let listeClients = clients.ok ? clients.data.data.map(mapClient) : [];
+    if (user.role === 'client') {
+      listeClients = [{
+        id: moi?.client?.id ?? user.client_id,
+        nom: moi?.client?.nom ?? user.nom,
+        email: moi?.client?.email ?? user.email,
+        telephone: moi?.client?.telephone ?? user.telephone ?? '',
+        dateInscription: str(moi?.client?.date_inscription),
+        carte: mapCarte(moi?.carte ?? user.carte),
+      }];
+    }
+
+    setData({
+      clients: listeClients,
+      cartes: user.role === 'client'
+        ? (moi?.carte ? [mapCarte(moi.carte)] : (user.carte ? [mapCarte(user.carte)] : []))
+        : (cartes.ok ? cartes.data.data.map(mapCarte) : []),
+      recompenses: recs.ok ? recs.data.data.map(mapRecompense) : [],
+      niveaux: niv.ok ? niv.data.data.map(mapNiveau) : [],
+      achats: user.role === 'client' && moi
+        ? (moi.achats || []).map((a) => mapAchat({ ...a, carte_id: moi.carte.id }))
+        : (achats.ok ? achats.data.data.map(mapAchat) : []),
+      echanges: user.role === 'client' && moi
+        ? (moi.echanges || []).map((e) => mapEchange({ ...e, carte_id: moi.carte.id }))
+        : (echanges.ok ? echanges.data.data.map(mapEchange) : []),
+      offresCoupons: offres.ok ? offres.data.data.map(mapCoupon) : [],
+      coupons: coupons.ok ? coupons.data.data.map(mapCoupon) : [],
+    });
+  };
+
   useEffect(() => {
-    const sync = (event) => {
-      if (event.key !== STORAGE_KEY || !event.newValue) return;
-      try {
-        const incoming = JSON.parse(event.newValue);
-        const base = seed();
-        skipPersist.current = true;
-        setData({ ...base, ...incoming });
-      } catch {
-        /* ignore */
-      }
-    };
-    window.addEventListener('storage', sync);
-    return () => window.removeEventListener('storage', sync);
-  }, []);
+    loadData();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user?.id, user?.role]);
 
-  const nextId = (arr) => arr.reduce((m, o) => Math.max(m, o.id), 0) + 1;
+  const refresh = async () => { await loadData(); };
 
   // ---------- Helpers de lecture ----------
   const getClient = (id) => data.clients.find((c) => c.id === id);
   const getRecompense = (id) => data.recompenses.find((r) => r.id === id);
-  const getNiveau = (soldePoints) => niveauPour(soldePoints, data.niveaux);
+  const getNiveau = (soldePoints) =>
+    niveauPour(soldePoints, data.niveaux.length ? data.niveaux : NIVEAUX);
   const getCarteClient = (email) => {
-    const client = data.clients.find((c) => c.email === String(email).toLowerCase());
-    const carte = client ? data.cartes.find((x) => x.clientId === client.id) : null;
-    return { client, carte };
+    const client = data.clients.find(
+      (c) => String(c.email).toLowerCase() === String(email).toLowerCase()
+    );
+    return { client, carte: client?.carte || null };
   };
   const getCouponsCarte = (carteId) =>
-    (data.coupons || []).filter((c) => c.carteId === carteId && couponDisponible(c));
+    data.coupons.filter((c) => c.carteId === carteId && couponDisponible(c));
 
-  // ---------- Clients (CRUD) ----------
-  const addClient = ({ nom, email, telephone }) => {
-    const today = new Date().toISOString().slice(0, 10);
-    const client = {
-      id: nextId(data.clients),
-      nom: nom.trim(),
-      email: String(email).trim().toLowerCase(),
-      telephone: (telephone || '').trim(),
-      dateInscription: today,
-    };
-    const carte = {
-      id: nextId(data.cartes),
-      clientId: client.id,
-      numero: `FID-${String(client.id).padStart(6, '0')}`,
-      soldePoints: 0,
-      statut: 'active',
-      dateCreation: today,
-    };
-    setData((d) => ({ ...d, clients: [...d.clients, client], cartes: [...d.cartes, carte] }));
-    return carte;
+  // ---------- Opérations API ----------
+  const send = async (method, path, body) => {
+    const res = await api(path, { method, body });
+    if (!res.ok) {
+      return { ok: false, message: res.data.message || "Erreur lors de l'opération." };
+    }
+    await refresh();
+    return { ok: true, data: res.data.data ?? res.data };
   };
 
-  const updateClient = (id, patch) =>
-    setData((d) => ({ ...d, clients: d.clients.map((c) => (c.id === id ? { ...c, ...patch } : c)) }));
-
-  const deleteClient = (id) => {
-    const carte = data.cartes.find((c) => c.clientId === id);
-    setData((d) => ({
-      ...d,
-      clients: d.clients.filter((c) => c.id !== id),
-      cartes: d.cartes.filter((c) => c.clientId !== id),
-      achats: carte ? d.achats.filter((a) => a.carteId !== carte.id) : d.achats,
-      echanges: carte ? d.echanges.filter((e) => e.carteId !== carte.id) : d.echanges,
-    }));
+  const addClient = async (form) => {
+    const res = await send('POST', '/clients', {
+      nom: form.nom, email: form.email, telephone: form.telephone,
+    });
+    if (!res.ok) return res;
+    const client = mapClient(res.data);
+    return { ok: true, carte: client.carte, client };
   };
+  const updateClient = (id, patch) => send('PUT', `/clients/${id}`, patch);
+  const deleteClient = (id) => send('DELETE', `/clients/${id}`);
 
-  // ---------- Cartes (CRUD) ----------
-  const addCarte = ({ clientId, soldePoints = 0 }) => {
-    const today = new Date().toISOString().slice(0, 10);
-    const carte = {
-      id: nextId(data.cartes),
-      clientId,
-      numero: `FID-${String(nextId(data.cartes)).padStart(6, '0')}`,
-      soldePoints: Number(soldePoints) || 0,
-      statut: 'active',
-      dateCreation: today,
-    };
-    setData((d) => ({ ...d, cartes: [...d.cartes, carte] }));
-    return carte;
+  const addCarte = async (form) => {
+    const res = await send('POST', '/cartes', {
+      client_id: Number(form.clientId), solde_points: form.soldePoints,
+    });
+    return res.ok ? { ok: true, carte: mapCarte(res.data) } : res;
   };
-
   const updateCarte = (id, patch) =>
-    setData((d) => ({ ...d, cartes: d.cartes.map((c) => (c.id === id ? { ...c, ...patch } : c)) }));
+    send('PUT', `/cartes/${id}`, {
+      solde_points: patch.soldePoints, statut: patch.statut,
+    });
+  const deleteCarte = (id) => send('DELETE', `/cartes/${id}`);
 
-  const deleteCarte = (id) =>
-    setData((d) => ({
-      ...d,
-      cartes: d.cartes.filter((c) => c.id !== id),
-      achats: d.achats.filter((a) => a.carteId !== id),
-      echanges: d.echanges.filter((e) => e.carteId !== id),
-    }));
+  const addRecompense = (form) => send('POST', '/recompenses', {
+    nom: form.nom, description: form.description,
+    cout_points: Number(form.coutPoints), stock: Number(form.stock),
+  });
+  const updateRecompense = (id, patch) => send('PUT', `/recompenses/${id}`, {
+    nom: patch.nom, description: patch.description,
+    cout_points: patch.coutPoints !== undefined ? Number(patch.coutPoints) : undefined,
+    stock: patch.stock !== undefined ? Number(patch.stock) : undefined,
+    actif: patch.actif,
+  });
+  const deleteRecompense = (id) => send('DELETE', `/recompenses/${id}`);
 
-  // ---------- Récompenses (CRUD) ----------
-  const addRecompense = ({ nom, description, coutPoints, stock }) => {
-    const rec = {
-      id: nextId(data.recompenses),
-      nom: nom.trim(),
-      description: (description || '').trim(),
-      coutPoints: Number(coutPoints) || 0,
-      stock: Number(stock) || 0,
-      actif: true,
-    };
-    setData((d) => ({ ...d, recompenses: [...d.recompenses, rec] }));
-    return rec;
-  };
+  const addNiveau = (form) => send('POST', '/niveaux', {
+    nom: form.nom,
+    seuil_points: Number(form.seuilPoints),
+    taux_bonus: Number(form.tauxBonus),
+  });
+  const updateNiveau = (id, patch) => send('PUT', `/niveaux/${id}`, {
+    nom: patch.nom,
+    seuil_points: patch.seuilPoints !== undefined ? Number(patch.seuilPoints) : undefined,
+    taux_bonus: patch.tauxBonus !== undefined ? Number(patch.tauxBonus) : undefined,
+  });
+  const deleteNiveau = (id) => send('DELETE', `/niveaux/${id}`);
 
-  const updateRecompense = (id, patch) =>
-    setData((d) => ({ ...d, recompenses: d.recompenses.map((r) => (r.id === id ? { ...r, ...patch } : r)) }));
+  /** Enregistrement d'un achat (coupon optionnel) via l'API. */
+  const addAchat = async ({ carteId, montant, couponId = null }) => {
+    const res = await api('/achats', {
+      method: 'POST',
+      body: {
+        carte_id: Number(carteId),
+        montant: Number(montant),
+        ...(couponId ? { coupon_id: Number(couponId) } : {}),
+      },
+    });
+    if (!res.ok) return { ok: false, message: res.data.message || "Achat impossible." };
 
-  const deleteRecompense = (id) =>
-    setData((d) => ({
-      ...d,
-      recompenses: d.recompenses.filter((r) => r.id !== id),
-      echanges: d.echanges.filter((e) => e.recompenseId !== id),
-    }));
-
-  // ---------- Niveaux (CRUD) ----------
-  const addNiveau = ({ nom, seuilPoints, tauxBonus }) => {
-    const niveau = {
-      id: nextId(data.niveaux),
-      nom: nom.trim(),
-      seuilPoints: Number(seuilPoints) || 0,
-      tauxBonus: Number(tauxBonus) || 0,
-    };
-    setData((d) => ({ ...d, niveaux: [...d.niveaux, niveau] }));
-    return niveau;
-  };
-
-  const updateNiveau = (id, patch) =>
-    setData((d) => ({ ...d, niveaux: d.niveaux.map((n) => (n.id === id ? { ...n, ...patch } : n)) }));
-
-  const deleteNiveau = (id) =>
-    setData((d) => ({ ...d, niveaux: d.niveaux.filter((n) => n.id !== id) }));
-
-  // ---------- Coupons (achetés avec des points) ----------
-  const acheterCoupon = ({ offreId, email }) => {
-    const { carte } = getCarteClient(email);
-    if (!carte) return { ok: false, message: 'Aucune carte de fidélité associée à ce compte.' };
-
-    const offre = (data.offresCoupons || []).find((o) => o.id === Number(offreId) && o.actif);
-    if (!offre) return { ok: false, message: 'Offre introuvable ou désactivée.' };
-
-    if (carte.soldePoints < offre.coutPoints) {
-      return {
-        ok: false,
-        message: `Solde insuffisant (il vous manque ${offre.coutPoints - carte.soldePoints} points).`,
-      };
-    }
-
-    const expiration = new Date(Date.now() + offre.dureeValiditeJours * 86400000)
-      .toISOString()
-      .slice(0, 10);
-    const coupon = {
-      // ID فريد حتى مع عدة مشتريات متتالية في نفس اللحظة
-      id: Date.now() + Math.floor(Math.random() * 10000),
-      code: `COUP-${Math.random().toString(36).slice(2, 8).toUpperCase()}`,
-      typeRemise: offre.typeRemise,
-      valeur: offre.valeur,
-      coutPoints: offre.coutPoints,
-      carteId: carte.id,
-      dateExpiration: expiration,
-      actif: true,
-      utilise: false,
-      dateAchat: new Date().toISOString(),
-    };
-    const nouveauSolde = carte.soldePoints - offre.coutPoints;
-
-    setData((d) => ({
-      ...d,
-      coupons: [...d.coupons, coupon],
-      cartes: d.cartes.map((c) =>
-        c.id === carte.id ? { ...c, soldePoints: nouveauSolde } : c
-      ),
-    }));
-
-    return { ok: true, coupon, nouveauSolde };
-  };
-
-  // ---------- Opérations métier (same as sequence diagrams) ----------
-
-  /** Diagramme de séquence : "enregistrer un achat" (avec coupon optionnel) */
-  const addAchat = ({ carteId, montant, caissier = 'Caissier', couponId = null }) => {
-    const carte = data.cartes.find((c) => c.id === carteId && c.statut === 'active');
-    if (!carte) return { ok: false, message: 'Carte introuvable ou inactive.' };
-    const m = parseFloat(montant);
-    if (!m || m <= 0) return { ok: false, message: 'Veuillez saisir un montant valide.' };
-
-    let coupon = null;
-    if (couponId) {
-      coupon = data.coupons.find(
-        (c) => c.id === Number(couponId) && c.carteId === carteId && couponDisponible(c)
-      );
-      if (!coupon) return { ok: false, message: 'Coupon invalide, déjà utilisé ou expiré.' };
-    }
-
-    const remise = calculerRemise(coupon, m);
-    const montantFinal = Math.round((m - remise) * 100) / 100;
-    const niveau = getNiveau(carte.soldePoints);
-    const points = calculerPoints(montantFinal, niveau.tauxBonus);
-    if (points <= 0) return { ok: false, message: 'Montant trop faible après remise (10 DH minimum).' };
-
-    const achat = {
-      id: nextId(data.achats),
-      carteId,
-      montant: montantFinal,
-      montantInitial: m,
-      remise,
-      couponId: coupon?.id || null,
-      pointsGagnes: points,
-      caissier,
-      date: new Date().toISOString(),
-    };
-    const nouveauSolde = carte.soldePoints + points;
-
-    setData((d) => ({
-      ...d,
-      achats: [...d.achats, achat],
-      cartes: d.cartes.map((c) => (c.id === carteId ? { ...c, soldePoints: nouveauSolde } : c)),
-      coupons: coupon
-        ? d.coupons.map((c) => (c.id === coupon.id ? { ...c, utilise: true } : c))
-        : d.coupons,
-    }));
-
+    await refresh();
+    const d = res.data.data;
     return {
       ok: true,
-      points,
-      ancienSolde: carte.soldePoints,
-      nouveauSolde,
-      niveau: getNiveau(nouveauSolde),
-      remise,
-      montantInitial: m,
-      montantFinal,
-      coupon,
+      points: d.points_gagnes,
+      ancienSolde: d.ancien_solde,
+      nouveauSolde: d.nouveau_solde,
+      niveau: mapNiveau(d.niveau),
+      remise: d.remise,
+      montantInitial: d.montant_initial,
+      montantFinal: d.montant_final,
+      coupon: d.coupon,
+      achat: d.achat,
+      message: res.data.message,
     };
   };
 
-  /** Diagramme de séquence : "échanger des points" (alt : solde/stock or 422) */
-  const addEchange = ({ carteId, recompenseId }) => {
-    const carte = data.cartes.find((c) => c.id === carteId);
-    const rec = data.recompenses.find((r) => r.id === recompenseId);
-    if (!carte || !rec) return { ok: false, message: 'Données introuvables.' };
-    if (!rec.actif) return { ok: false, message: 'Cette récompense est désactivée.' };
-    if (carte.soldePoints < rec.coutPoints) {
-      return {
-        ok: false,
-        message: `Solde insuffisant (il vous manque ${rec.coutPoints - carte.soldePoints} points).`,
-      };
-    }
-    if (rec.stock <= 0) return { ok: false, message: 'Stock épuisé pour cette récompense.' };
+  /** Échange de points via l'API. */
+  const addEchange = async ({ carteId, recompenseId }) => {
+    const res = await api('/echanges', {
+      method: 'POST',
+      body: { carte_id: Number(carteId), recompense_id: Number(recompenseId) },
+    });
+    if (!res.ok) return { ok: false, message: res.data.message || "Échange impossible." };
+    await refresh();
+    return { ok: true, message: res.data.message || 'Échange réussi.' };
+  };
 
-    const echange = {
-      id: nextId(data.echanges),
-      carteId,
-      recompenseId,
-      pointsUtilises: rec.coutPoints,
-      statut: 'Reçu',
-      date: new Date().toISOString(),
+  /** Achat d'un coupon avec les points du client. */
+  const acheterCoupon = async ({ offreId }) => {
+    const res = await api('/coupons/acheter', {
+      method: 'POST',
+      body: { offre_id: Number(offreId) },
+    });
+    if (!res.ok) return { ok: false, message: res.data.message || "Achat impossible." };
+    await refresh();
+    return {
+      ok: true,
+      coupon: mapCoupon(res.data.data.coupon),
+      nouveauSolde: res.data.data.nouveau_solde,
+      message: res.data.message,
     };
-
-    setData((d) => ({
-      ...d,
-      echanges: [...d.echanges, echange],
-      cartes: d.cartes.map((c) => (c.id === carteId ? { ...c, soldePoints: c.soldePoints - rec.coutPoints } : c)),
-      recompenses: d.recompenses.map((r) => (r.id === recompenseId ? { ...r, stock: r.stock - 1 } : r)),
-    }));
-
-    return { ok: true, message: `Échange réussi : « ${rec.nom} » pour ${rec.coutPoints} points !` };
   };
 
   const value = {
-    data,
-    getClient,
-    getRecompense,
-    getNiveau,
-    getCarteClient,
-    getCouponsCarte,
-    acheterCoupon,
-    addClient,
-    updateClient,
-    deleteClient,
-    addCarte,
-    updateCarte,
-    deleteCarte,
-    addRecompense,
-    updateRecompense,
-    deleteRecompense,
-    addNiveau,
-    updateNiveau,
-    deleteNiveau,
-    addAchat,
-    addEchange,
+    data, refresh,
+    getClient, getRecompense, getNiveau, getCarteClient, getCouponsCarte,
+    addClient, updateClient, deleteClient,
+    addCarte, updateCarte, deleteCarte,
+    addRecompense, updateRecompense, deleteRecompense,
+    addNiveau, updateNiveau, deleteNiveau,
+    addAchat, addEchange, acheterCoupon,
   };
 
   return <DataContext.Provider value={value}>{children}</DataContext.Provider>;

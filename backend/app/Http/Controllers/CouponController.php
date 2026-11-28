@@ -32,12 +32,9 @@ class CouponController extends Controller
                 $sub->whereRaw('LOWER(code) LIKE ?', [$like])
                     ->orWhereHas('carte.client.user', fn ($u) => $u->whereRaw('LOWER(nom) LIKE ?', [$like]));
             });
-        } elseif ($request->user()->isCaissier()) {
-            // Sans recherche, un caissier ne voit aucun coupon.
-            $query->whereRaw('1 = 0');
         }
 
-        $coupons = $query->orderByDesc('date_achat')->limit(50)->get();
+        $coupons = $query->orderByDesc('date_achat')->limit(100)->get();
 
         return response()->json([
             'data' => $coupons->map(fn (Coupon $coupon) => $this->present($coupon)),

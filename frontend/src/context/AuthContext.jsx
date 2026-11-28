@@ -1,77 +1,96 @@
-import { createContext, useContext, useState } from 'react';
-import { UTILISATEURS } from '../data/mockData';
+import { createContext, useContext, useEffect, useState } from 'react';
+import api, { getToken, setToken } from '../utils/api';
 
-// Authentification "mock" — remplacée ensuite par Sanctum/JWT côté Laravel
-// (même logique que le diagramme de séquence : vérifier les identifiants → token/401).
-
+// Authentification réelle via l'API Laravel (Sanctum).
 const AuthContext = createContext(null);
-
-const USERS_KEY = 'pf_users_v3';
 const SESSION_KEY = 'pf_session_v3';
 
-function loadUsers() {
+function storedUser() {
   try {
-    const raw = localStorage.getItem(USERS_KEY);
-    if (raw) return JSON.parse(raw);
+    const raw = sessionStorage.getItem(SESSION_KEY);
+    return raw ? JSON.parse(raw) : null;
   } catch {
-    /* ignore */
+    return null;
   }
-  return UTILISATEURS;
 }
 
 export function AuthProvider({ children }) {
-  const [users, setUsers] = useState(loadUsers);
-  const [user, setUser] = useState(() => {
+  const [user, setUser] = useState(storedUser);
+
+  // Vérification du jeton au chargement (session restaurée).
+  useEffect(() => {
+    if (!getToken()) return;
+    api('/me')
+      .then((res) => {
+        if (res.ok && res.data.user) {
+          setUser(res.data.user);
+          sessionStorage.setItem(SESSION_KEY, JSON.stringify(res.data.user));
+        } else {
+          setUser(null);
+          sessionStorage.removeItem(SESSION_KEY);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  const persist = (u) => {
+    setUser(u);
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify(u));
+  };
+
+  const login = async (email, motDePasse) => {
+    const res = await api('/login', {
+      method: 'POST',
+      body: { email, password: motDePasse },
+      auth: false,
+    });
+
+    if (!res.ok) {
+      if (res.status === 404 || res.data.code === 'EMAIL_INCONNU') {
+        return {
+          ok: false,
+          message: "Aucun compte n'existe avec cet email. Veuillez d'abord créer un compte (Inscription).",
+        };
+      }
+      if (res.status === 401 || res.data.code === 'MOT_DE_PASSE_INCORRECT') {
+        return { ok: false, message: 'Mot de passe incorrect.' };
+      }
+      return { ok: false, message: res.data.message || 'Connexion impossible.' };
+    }
+
+    setToken(res.data.token);
+    persist(res.data.user);
+    return { ok: true, user: res.data.user };
+  };
+
+  const register = async ({ nom, email, motDePasse, telephone }) => {
+    const res = await api('/register', {
+      method: 'POST',
+      body: { nom, email, password: motDePasse, telephone },
+      auth: false,
+    });
+
+    if (!res.ok) {
+      return { ok: false, message: res.data.message || 'Inscription impossible.' };
+    }
+
+    setToken(res.data.token);
+    persist(res.data.user);
+    return { ok: true, user: res.data.user };
+  };
+
+  const logout = async () => {
     try {
-      const raw = sessionStorage.getItem(SESSION_KEY);
-      return raw ? JSON.parse(raw) : null;
+      await api('/logout', { method: 'POST' });
     } catch {
-      return null;
+      /* ignore */
     }
-  });
-
-  const persistUsers = (next) => {
-    setUsers(next);
-    localStorage.setItem(USERS_KEY, JSON.stringify(next));
-  };
-
-  const login = (email, motDePasse) => {
-    const emailNorm = String(email).trim().toLowerCase();
-    const account = users.find((u) => u.email.toLowerCase() === emailNorm);
-    if (!account) {
-      return {
-        ok: false,
-        message: "Aucun compte n'existe avec cet email. Veuillez d'abord créer un compte (Inscription).",
-      };
-    }
-    if (account.motDePasse !== String(motDePasse).trim()) {
-      return {
-        ok: false,
-        message: 'Mot de passe incorrect.',
-      };
-    }
-    setUser(account);
-    sessionStorage.setItem(SESSION_KEY, JSON.stringify(account));
-    return { ok: true, user: account };
-  };
-
-  const register = ({ nom, email, motDePasse }) => {
-    if (users.some((u) => u.email.toLowerCase() === String(email).trim().toLowerCase())) {
-      return { ok: false, message: 'Cet email est déjà utilisé.' };
-    }
-    const newUser = { id: Date.now(), nom: nom.trim(), email: String(email).trim(), motDePasse, role: 'client' };
-    persistUsers([...users, newUser]);
-    setUser(newUser);
-    sessionStorage.setItem(SESSION_KEY, JSON.stringify(newUser));
-    return { ok: true, user: newUser };
-  };
-
-  const logout = () => {
+    setToken(null);
     setUser(null);
     sessionStorage.removeItem(SESSION_KEY);
   };
 
-  return <AuthContext.Provider value={{ user, users, login, register, logout }}>{children}</AuthContext.Provider>;
+  return <AuthContext.Provider value={{ user, login, register, logout }}>{children}</AuthContext.Provider>;
 }
 
 export function useAuth() {
